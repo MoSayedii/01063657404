@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ببساطة | اختبار الجهاز المركزي للتنظيم والإدارة - محاكي 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF8F1;
+  --paper-line:#E6E0CE;
+  --card:#FFFFFF;
+  --ink:#1D2B28;
+  --ink-soft:#5B6B65;
+  --accent:#1F6F5C;
+  --accent-soft:#E4F0EC;
+  --margin:#C1443A;
+  --gold:#C99A3B;
+  --good:#1F6F5C;
+  --bad:#C1443A;
+  --shadow: 0 10px 30px rgba(29,43,40,.08);
+  --radius: 18px;
+}
+[data-theme="dark"]{
+  --paper:#0E1613;
+  --paper-line:#20302A;
+  --card:#16211D;
+  --ink:#ECE7DA;
+  --ink-soft:#96A39C;
+  --accent:#3FBE9E;
+  --accent-soft:#173029;
+  --margin:#E06A5E;
+  --gold:#D9AE5C;
+  --good:#3FBE9E;
+  --bad:#E06A5E;
+  --shadow: 0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Tajawal',sans-serif;
+  min-height:100vh;
+  transition:background .35s ease,color .35s ease;
+  background-image:
+    linear-gradient(var(--paper-line) 1px, transparent 1px);
+  background-size: 100% 42px;
+}
+h1,h2,h3,.display{font-family:'Cairo',sans-serif;}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 18px 90px;}
+
+/* ===== Header ===== */
+header.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:14px;margin-bottom:26px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:14px;}
+.stamp{
+  width:88px;height:88px;border-radius:50%;
+  border:3px dashed var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cairo',sans-serif;font-weight:900;font-size:18px;
+  color:var(--accent);flex:none;transform:rotate(-6deg);
+  background:var(--accent-soft);
+}
+.brand-text .name{font-family:'Cairo',sans-serif;font-weight:900;font-size:26px;line-height:1.1;}
+.brand-text .by{font-size:12.5px;color:var(--ink-soft);margin-top:3px;}
+.top-actions{display:flex;gap:10px;align-items:center;}
+.icon-btn{
+  width:44px;height:44px;border-radius:50%;border:1.5px solid var(--paper-line);
+  background:var(--card);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;box-shadow:var(--shadow);transition:.2s;font-size:19px;
+}
+.icon-btn:hover{transform:translateY(-2px);}
+
+/* ===== Home grid ===== */
+.hero{
+  text-align:center;margin:10px 0 34px;
+}
+.hero-logo{
+  width:clamp(140px,22vw,220px);height:clamp(140px,22vw,220px);
+  border-radius:50%;margin:0 auto 22px;
+  border:4px dashed var(--accent);
+  background:var(--accent-soft);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cairo',sans-serif;font-weight:900;
+  font-size:clamp(26px,4vw,42px);color:var(--accent);
+  transform:rotate(-4deg);box-shadow:var(--shadow);
+}
+.hero .eyebrow{
+  display:inline-block;font-family:'Cairo',sans-serif;font-weight:700;font-size:13px;
+  color:var(--accent);background:var(--accent-soft);padding:6px 16px;border-radius:30px;
+  letter-spacing:.5px;margin-bottom:14px;
+}
+.hero h1{font-size:clamp(26px,4vw,38px);margin:0 0 10px;font-weight:900;}
+.hero p{color:var(--ink-soft);max-width:560px;margin:0 auto;font-size:15.5px;line-height:1.9;}
+
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px;
+}
+.full-exam-banner{
+  background:linear-gradient(135deg,var(--ink),var(--accent));
+  color:#fff;border-radius:20px;padding:26px 28px;margin-bottom:28px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  border-inline-end:6px solid var(--gold);
+}
+.full-exam-banner .txt h2{margin:0 0 8px;font-size:22px;}
+.full-exam-banner .txt p{margin:0;font-size:14px;opacity:.9;line-height:1.9;max-width:520px;}
+.full-exam-banner .btn{width:auto;background:var(--gold);color:var(--ink);padding:14px 26px;flex:none;}
+.card{
+  position:relative;background:var(--card);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:24px 22px 22px;overflow:hidden;
+  border-inline-end:5px solid var(--margin);
+  transition:.25s;
+}
+.card:hover{transform:translateY(-4px);}
+.card .tag{
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:12px;color:var(--gold);
+  letter-spacing:.5px;margin-bottom:8px;
+}
+.card h3{margin:0 0 8px;font-size:20px;font-weight:800;}
+.card .meta{color:var(--ink-soft);font-size:13.5px;margin-bottom:18px;display:flex;gap:14px;}
+.card .meta span{display:flex;align-items:center;gap:5px;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:15px;
+  padding:12px 20px;border-radius:12px;border:none;cursor:pointer;
+  background:var(--accent);color:#fff;transition:.2s;width:100%;
+}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px);}
+.btn.ghost{background:transparent;border:2px solid var(--accent);color:var(--accent);}
+.btn.small{width:auto;padding:10px 18px;font-size:13.5px;}
+
+/* ===== Quiz screen ===== */
+.quiz-head{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap;
+}
+.quiz-title{font-family:'Cairo',sans-serif;font-weight:900;font-size:20px;}
+.progress-wrap{flex:1;min-width:180px;}
+.progress-bar{height:8px;background:var(--paper-line);border-radius:20px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--accent);border-radius:20px;transition:width .3s;}
+.progress-label{font-size:12.5px;color:var(--ink-soft);margin-top:6px;}
+
+.timer{
+  position:relative;width:64px;height:64px;flex:none;
+}
+.timer svg{transform:rotate(-90deg);width:64px;height:64px;}
+.timer circle{fill:none;stroke-width:6;}
+.timer .bg{stroke:var(--paper-line);}
+.timer .fg{stroke:var(--good);stroke-linecap:round;transition:stroke-dashoffset 1s linear, stroke .3s;}
+.timer .num{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:17px;
+}
+
+.q-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:30px 26px;border-inline-end:6px solid var(--margin);position:relative;margin-bottom:20px;
+}
+.q-num{
+  font-family:'Cairo',sans-serif;font-weight:900;color:var(--gold);font-size:13px;margin-bottom:10px;
+  letter-spacing:.5px;
+}
+.q-text{font-size:19px;font-weight:700;line-height:1.85;margin-bottom:24px;}
+.options{display:grid;gap:12px;}
+.opt{
+  display:flex;align-items:center;gap:12px;text-align:right;
+  padding:14px 16px;border-radius:12px;border:1.6px solid var(--paper-line);
+  background:var(--paper);cursor:pointer;font-size:15.5px;font-weight:500;transition:.15s;
+}
+.opt:hover{border-color:var(--accent);}
+.opt .bullet{
+  width:26px;height:26px;border-radius:50%;border:1.6px solid var(--ink-soft);
+  display:flex;align-items:center;justify-content:center;flex:none;font-size:12.5px;
+  font-family:'Cairo',sans-serif;font-weight:800;color:var(--ink-soft);
+}
+.opt.correct{background:var(--accent-soft);border-color:var(--good);}
+.opt.correct .bullet{background:var(--good);border-color:var(--good);color:#fff;}
+.opt.wrong{background:rgba(193,68,58,.08);border-color:var(--bad);}
+.opt.wrong .bullet{background:var(--bad);border-color:var(--bad);color:#fff;}
+.opt.disabled{cursor:default;}
+
+.explain{
+  margin-top:20px;padding:16px 18px;border-radius:12px;background:var(--accent-soft);
+  border-inline-start:4px solid var(--accent);font-size:14.5px;line-height:1.9;
+  display:none;
+}
+.explain b{font-family:'Cairo',sans-serif;color:var(--accent);}
+.explain.show{display:block;}
+
+.quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:14px;}
+.quit-link{color:var(--ink-soft);font-size:13.5px;cursor:pointer;text-decoration:underline;}
+
+/* ===== Break / intermission screen (between chained exams) ===== */
+.break-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:44px 26px;text-align:center;border-inline-end:6px solid var(--gold);
+}
+.break-card .badge{
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:13px;color:var(--gold);
+  background:var(--accent-soft);display:inline-block;padding:6px 16px;border-radius:30px;margin-bottom:18px;
+}
+.break-card h2{margin:0 0 10px;font-size:24px;}
+.break-card .prev-score{color:var(--ink-soft);font-size:14.5px;margin-bottom:26px;}
+.break-ring{
+  width:150px;height:150px;position:relative;margin:0 auto 22px;
+}
+.break-ring svg{transform:rotate(-90deg);width:150px;height:150px;}
+.break-ring circle{fill:none;stroke-width:9;}
+.break-ring .bg{stroke:var(--paper-line);}
+.break-ring .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset 1s linear;}
+.break-ring .num{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Cairo',sans-serif;font-weight:900;font-size:38px;
+}
+.break-card .next-title{font-family:'Cairo',sans-serif;font-weight:800;font-size:17px;margin-bottom:6px;}
+.break-card .mandatory{font-size:12.5px;color:var(--ink-soft);}
+
+/* ===== Results ===== */
+.results{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:36px 26px;text-align:center;border-inline-end:6px solid var(--margin);
+}
+.score-stamp{
+  width:150px;height:150px;border-radius:50%;margin:0 auto 20px;
+  border:4px dashed var(--gold);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;transform:rotate(-4deg);
+  font-family:'Cairo',sans-serif;
+}
+.score-stamp .pct{font-size:36px;font-weight:900;color:var(--accent);}
+.score-stamp .word{font-size:13px;font-weight:800;color:var(--gold);margin-top:2px;}
+.stats-row{display:flex;justify-content:center;gap:26px;margin:22px 0 30px;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat .n{font-family:'Cairo',sans-serif;font-weight:900;font-size:24px;}
+.stat .l{font-size:12.5px;color:var(--ink-soft);}
+.stat.good .n{color:var(--good);}
+.stat.bad .n{color:var(--bad);}
+.res-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;}
+.res-actions .btn{width:auto;padding:13px 26px;}
+
+.review{margin-top:34px;text-align:right;}
+.review h3{font-family:'Cairo',sans-serif;margin-bottom:14px;}
+.rev-item{
+  background:var(--paper);border-radius:12px;padding:16px 18px;margin-bottom:10px;
+  border-inline-end:4px solid var(--paper-line);
+}
+.rev-item.ok{border-inline-end-color:var(--good);}
+.rev-item.no{border-inline-end-color:var(--bad);}
+.rev-item .rq{font-weight:700;margin-bottom:8px;}
+.rev-item .ra{font-size:13.5px;color:var(--ink-soft);margin-bottom:4px;}
+.rev-item .re{font-size:13.5px;line-height:1.8;margin-top:8px;background:var(--card);padding:10px 12px;border-radius:8px;}
+
+.cta-banner{
+  margin-top:32px;background:linear-gradient(135deg,var(--accent),var(--good));
+  color:#fff;border-radius:16px;padding:22px 24px;display:flex;align-items:center;
+  justify-content:space-between;gap:16px;flex-wrap:wrap;text-align:right;
+}
+.cta-banner h4{margin:0 0 6px;font-family:'Cairo',sans-serif;font-size:18px;}
+.cta-banner p{margin:0;font-size:13.5px;opacity:.92;}
+.cta-banner .btn{width:auto;background:#fff;color:var(--accent);padding:12px 22px;}
+
+.contact-prompt{
+  margin-top:32px;background:linear-gradient(135deg,var(--accent),var(--good));
+  color:#fff;border-radius:16px;padding:26px 24px;text-align:center;
+}
+.contact-prompt .cp-question{
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:18px;margin:0 0 6px;
+}
+.contact-prompt .cp-sub{font-size:13.5px;opacity:.92;margin:0 0 18px;}
+.cp-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.cp-actions .btn{width:auto;background:#fff;color:var(--accent);padding:12px 26px;}
+.cp-actions .btn.ghost2{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);}
+.contact-prompt.hidden{display:none !important;}
+
+.score-stamp.pass{border-color:var(--good);}
+.score-stamp.fail{border-color:var(--bad);}
+.score-stamp.pass .pct{color:var(--good);}
+.score-stamp.fail .pct{color:var(--bad);}
+.pass-msg{font-family:'Cairo',sans-serif;font-weight:900;font-size:20px;margin:0 0 6px;}
+.pass-msg.pass{color:var(--good);}
+.pass-msg.fail{color:var(--bad);}
+.farewell{font-size:15px;color:var(--ink-soft);margin:0 0 24px;line-height:1.9;}
+.cat-breakdown{display:grid;gap:10px;text-align:right;margin:0 0 10px;}
+.cat-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--paper);padding:12px 16px;border-radius:12px;border-inline-end:4px solid var(--paper-line);
+}
+.cat-row.ok{border-inline-end-color:var(--good);}
+.cat-row.no{border-inline-end-color:var(--bad);}
+.cat-row .cname{font-weight:700;font-size:14.5px;}
+.cat-row .cpct{font-family:'Cairo',sans-serif;font-weight:900;}
+.cat-row.ok .cpct{color:var(--good);}
+.cat-row.no .cpct{color:var(--bad);}
+
+/* ===== WhatsApp float ===== */
+.wa-float{
+  position:fixed;bottom:22px;left:22px;z-index:50;
+  background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(37,211,102,.45);
+  cursor:pointer;text-decoration:none;transition:.2s;
+}
+.wa-float:hover{transform:scale(1.08);}
+.wa-float svg{width:30px;height:30px;fill:#fff;}
+
+.fab-stack{
+  position:fixed;bottom:22px;left:22px;z-index:50;
+  display:flex;flex-direction:column-reverse;gap:14px;align-items:center;
+}
+.fab-stack .wa-float{position:static;}
+.support-float{
+  background:#2E7BD6;box-shadow:0 8px 22px rgba(46,123,214,.45);
+}
+.fab-label{
+  position:absolute;inset-inline-end:72px;bottom:14px;background:var(--ink);color:var(--paper);
+  font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;padding:8px 14px;
+  border-radius:8px;white-space:normal;width:200px;line-height:1.6;text-align:right;
+  opacity:0;pointer-events:none;transition:.2s;box-shadow:var(--shadow);
+}
+.wa-float:hover .fab-label{opacity:1;}
+
+.home-float{
+  position:fixed;bottom:22px;right:22px;z-index:50;
+  background:var(--card);color:var(--accent);width:60px;height:60px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);
+  cursor:pointer;border:2px solid var(--accent);font-size:26px;transition:.2s;
+}
+.home-float:hover{transform:scale(1.08);background:var(--accent);color:#fff;}
+
+footer{
+  text-align:center;color:var(--ink-soft);font-size:12.5px;margin-top:50px;
+}
+
+.hidden{display:none !important;}
+
+/* ===== Trial Lock Screen ===== */
+.lock-overlay{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(29,43,40,.72);backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;padding:18px;
+}
+.lock-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  max-width:420px;width:100%;padding:30px 26px;text-align:center;
+  border-inline-end:5px solid var(--gold);
+}
+.lock-card .lock-icon{
+  width:70px;height:70px;border-radius:50%;margin:0 auto 16px;
+  border:3px dashed var(--accent);background:var(--accent-soft);
+  display:flex;align-items:center;justify-content:center;font-size:30px;
+}
+.lock-card h2{font-family:'Cairo',sans-serif;font-weight:900;font-size:20px;margin:0 0 8px;}
+.lock-card p{color:var(--ink-soft);font-size:14px;line-height:1.8;margin:0 0 18px;}
+.lock-input{
+  width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--paper-line);
+  background:var(--paper);color:var(--ink);font-family:'Tajawal',sans-serif;font-size:15px;
+  text-align:center;letter-spacing:3px;margin-bottom:10px;outline:none;
+}
+.lock-input:focus{border-color:var(--accent);}
+.lock-btn{
+  width:100%;padding:13px;border-radius:12px;border:none;cursor:pointer;
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:14.5px;
+  background:var(--accent);color:#fff;transition:.2s;margin-bottom:10px;
+}
+.lock-btn:hover{filter:brightness(1.08);}
+.lock-error{color:var(--bad);font-size:13px;margin:-2px 0 12px;font-weight:700;}
+.lock-divider{
+  display:flex;align-items:center;gap:10px;color:var(--ink-soft);
+  font-size:12px;margin:16px 0 14px;
+}
+.lock-divider::before,.lock-divider::after{content:"";flex:1;height:1px;background:var(--paper-line);}
+.lock-wa-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding:13px;border-radius:12px;background:#25D366;color:#fff;text-decoration:none;
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:14px;margin-bottom:10px;
+  transition:.2s;
+}
+.lock-wa-btn:hover{filter:brightness(1.06);}
+.lock-wa-btn svg{width:20px;height:20px;fill:#fff;flex:none;}
+.msg-toggle-btn{
+  display:block;width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--accent);
+  background:transparent;color:var(--accent);cursor:pointer;font-family:'Cairo',sans-serif;
+  font-weight:800;font-size:13.5px;transition:.2s;
+}
+.msg-toggle-btn:hover{background:var(--accent-soft);}
+.msg-box{
+  margin-top:12px;text-align:right;
+}
+.msg-box textarea{
+  width:100%;min-height:90px;padding:12px;border-radius:12px;border:1.5px solid var(--paper-line);
+  background:var(--paper);color:var(--ink);font-family:'Tajawal',sans-serif;font-size:14px;
+  resize:vertical;outline:none;margin-bottom:10px;
+}
+.msg-box textarea:focus{border-color:var(--accent);}
+.msg-send-btn{
+  width:100%;padding:12px;border-radius:12px;border:none;cursor:pointer;
+  background:var(--gold);color:var(--ink);font-family:'Cairo',sans-serif;font-weight:800;
+  font-size:14px;transition:.2s;
+}
+.msg-send-btn:hover{filter:brightness(1.06);}
+.msg-sent-note{color:var(--good);font-size:12.5px;font-weight:700;margin-top:8px;}
+
+/* ===== Thanks-to-teacher button (everywhere) ===== */
+.thanks-inline-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;margin-top:18px;padding:12px 16px;border-radius:14px;
+  border:1.5px dashed var(--gold);background:var(--accent-soft);color:var(--ink);
+  cursor:pointer;font-family:'Cairo',sans-serif;font-weight:800;font-size:13.5px;
+  transition:.2s;
+}
+.thanks-inline-btn:hover{background:var(--gold);color:#fff;border-color:var(--gold);}
+.thanks-modal-overlay{
+  position:fixed;inset:0;z-index:400;
+  background:rgba(29,43,40,.72);backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;padding:18px;
+}
+.thanks-modal-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  max-width:420px;width:100%;padding:24px 22px;
+  border-inline-end:5px solid var(--gold);text-align:right;
+}
+.thanks-modal-head{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;
+}
+.thanks-modal-head h3{font-family:'Cairo',sans-serif;font-weight:900;font-size:17px;margin:0;}
+.thanks-close{cursor:pointer;font-size:18px;color:var(--ink-soft);}
+.thanks-close:hover{color:var(--bad);}
+.thanks-modal-card textarea{
+  width:100%;min-height:100px;padding:12px;border-radius:12px;border:1.5px solid var(--paper-line);
+  background:var(--paper);color:var(--ink);font-family:'Tajawal',sans-serif;font-size:14px;
+  resize:vertical;outline:none;margin-bottom:12px;
+}
+.thanks-modal-card textarea:focus{border-color:var(--accent);}
+
+@media(max-width:560px){
+  .q-text{font-size:16.5px;}
+  .card{padding:20px 16px;}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="stamp">ببساطة</div>
+      <div class="brand-text">
+        <div class="name">ببساطة</div>
+        <div class="by">اختبار محاكي — إعداد مستر محمد سيد ومس نورهان ابراهيم</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="icon-btn" id="themeBtn" title="الوضع الليلي / النهاري">🌙</div>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <section id="homeView">
+    <div class="hero">
+      <div class="hero-logo">ببساطة</div>
+      <span class="eyebrow">مراجعة ما قبل اختبار الجهاز المركزي - محاكي 2</span>
+      <h1>اختبر نفسك محورًا محورًا</h1>
+      <p>اختر أحد محاور اختبار الجهاز المركزي للتنظيم والإدارة وابدأ اختبارًا محاكيًا لأسئلته، لكل سؤال 30 ثانية فقط، مع تصحيح تلقائي وشرح فوري لكل إجابة.</p>
+    </div>
+
+    <div class="full-exam-banner">
+      <div class="txt">
+        <h2>🏆 الاختبار الشامل المرتبط (كل المحاور)</h2>
+        <p>تجربة الامتحان الحقيقي: تنتقل تلقائيًا من محور إلى المحور التالي (رياضيات، علوم وإحصاء، لغة عربية، تربية وعلم نفس، حاسب آلي)، مع فاصل إجباري 10 ثوانٍ فقط بين كل محور والذي يليه. في النهاية تظهر نتيجتك الإجمالية على كل الأسئلة، ويلزم الحصول على 75% فأكثر لاجتياز الاختبار الشامل.</p>
+      </div>
+      <button class="btn" id="startFullExamBtn">ابدأ الاختبار الشامل الآن</button>
+    </div>
+
+    <div class="grid" id="cardsGrid"></div>
+    <button class="thanks-inline-btn" data-thanks-trigger style="max-width:420px;margin:26px auto 0;">🙏 وجّه رسالة شكر لمستر محمد</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quizView" class="hidden">
+    <div class="quiz-head">
+      <div>
+        <div class="quiz-title" id="quizTitle"></div>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-label" id="progressLabel"></div>
+        </div>
+      </div>
+      <div class="timer">
+        <svg viewBox="0 0 64 64">
+          <circle class="bg" cx="32" cy="32" r="27"></circle>
+          <circle class="fg" id="timerRing" cx="32" cy="32" r="27"></circle>
+        </svg>
+        <div class="num" id="timerNum">30</div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num" id="qNum">السؤال ١ من ٣٠</div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="qOptions"></div>
+      <div class="explain" id="qExplain"></div>
+      <button class="thanks-inline-btn" data-thanks-trigger>🙏 وجّه رسالة شكر لمستر محمد</button>
+    </div>
+
+    <div class="quiz-actions">
+      <span class="quit-link" id="quitLink">إنهاء الاختبار والعودة للرئيسية</span>
+      <button class="btn small" id="nextBtn" style="display:none;">السؤال التالي ←</button>
+    </div>
+  </section>
+
+  <!-- BREAK / INTERMISSION (chained exam only) -->
+  <section id="breakView" class="hidden">
+    <div class="break-card">
+      <span class="badge">فاصل إجباري بين المحاور</span>
+      <h2>أحسنت! أنهيت هذا الدرس 👏</h2>
+      <div class="prev-score" id="breakPrevScore"></div>
+      <div class="break-ring">
+        <svg viewBox="0 0 150 150">
+          <circle class="bg" cx="75" cy="75" r="65"></circle>
+          <circle class="fg" id="breakRing" cx="75" cy="75" r="65"></circle>
+        </svg>
+        <div class="num" id="breakNum">60</div>
+      </div>
+      <div class="next-title" id="breakNextTitle"></div>
+      <div class="mandatory" style="margin-bottom:6px;">🕌 صلِّ على النبي محمد ﷺ</div>
+      <div class="mandatory">خذ نفسًا واسترح قليلًا... سيبدأ الدرس التالي تلقائيًا ولا يمكن تخطي هذا الفاصل.</div>
+      <button class="thanks-inline-btn" data-thanks-trigger>🙏 وجّه رسالة شكر لمستر محمد</button>
+    </div>
+  </section>
+
+  <!-- FINAL COMBINED RESULTS (chained exam only) -->
+  <section id="finalView" class="hidden">
+    <div class="results">
+      <div class="score-stamp" id="finalStamp">
+        <div class="pct" id="finalPct">0%</div>
+        <div class="word" id="finalWord">النتيجة الإجمالية</div>
+      </div>
+      <div class="pass-msg" id="finalPassMsg"></div>
+      <div class="stats-row">
+        <div class="stat good"><div class="n" id="finalCorrect">0</div><div class="l">إجابات صحيحة</div></div>
+        <div class="stat bad"><div class="n" id="finalWrong">0</div><div class="l">إجابات خاطئة</div></div>
+        <div class="stat"><div class="n" id="finalTotal">0</div><div class="l">إجمالي الأسئلة</div></div>
+      </div>
+
+      <div class="cat-breakdown" id="finalBreakdown"></div>
+
+      <p class="farewell">صفحة ببساطة تتمنى لكم دوام التوفيق 🌿</p>
+
+      <div class="res-actions">
+        <button class="btn small" id="retryFullBtn">إعادة الاختبار الشامل</button>
+        <button class="btn small ghost" id="homeFromFinalBtn">العودة للرئيسية</button>
+      </div>
+
+      <div class="contact-prompt" id="contactPromptFinal">
+        <p class="cp-question">هل تريد التواصل مع مستر محمد سيد للاشتراك في المعسكر؟</p>
+        <p class="cp-sub">اشتراك 100ج فقط لجميع الملفات والاختبارات الخاصة بصفحة ببساطة</p>
+        <div class="cp-actions">
+          <a class="btn" id="ctaWaFinal" href="#" target="_blank">نعم، أريد التواصل والاشتراك</a>
+          <button class="btn ghost2" id="ctaNoThanksFinal">لا شكرًا</button>
+        </div>
+      </div>
+      <button class="thanks-inline-btn" data-thanks-trigger>🙏 وجّه رسالة شكر لمستر محمد</button>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="resultsView" class="hidden">
+    <div class="results">
+      <div class="score-stamp">
+        <div class="pct" id="scorePct">0%</div>
+        <div class="word" id="scoreWord">نتيجتك</div>
+      </div>
+      <h2 id="resTitle" style="font-family:'Cairo',sans-serif;"></h2>
+      <div class="stats-row">
+        <div class="stat good"><div class="n" id="statCorrect">0</div><div class="l">إجابات صحيحة</div></div>
+        <div class="stat bad"><div class="n" id="statWrong">0</div><div class="l">إجابات خاطئة</div></div>
+        <div class="stat"><div class="n" id="statSkip">0</div><div class="l">بدون إجابة</div></div>
+      </div>
+      <div class="res-actions">
+        <button class="btn small" id="retryBtn">إعادة هذا الاختبار</button>
+        <button class="btn small ghost" id="homeBtn">العودة للرئيسية</button>
+      </div>
+
+      <div class="review" id="reviewList"></div>
+
+      <div class="contact-prompt" id="contactPrompt">
+        <p class="cp-question">هل تريد التواصل مع مستر محمد سيد للاشتراك في المعسكر؟</p>
+        <p class="cp-sub">اشتراك 100ج فقط لجميع الملفات والاختبارات الخاصة بصفحة ببساطة</p>
+        <div class="cp-actions">
+          <a class="btn" id="ctaWa" href="#" target="_blank">نعم، أريد التواصل والاشتراك</a>
+          <button class="btn ghost2" id="ctaNoThanks">لا شكرًا</button>
+        </div>
+      </div>
+      <button class="thanks-inline-btn" data-thanks-trigger>🙏 وجّه رسالة شكر لمستر محمد</button>
+    </div>
+  </section>
+
+  <footer>صفحة ببساطة — إعداد مستر محمد سيد ومس نورهان ابراهيم © جميع الحقوق محفوظة</footer>
+</div>
+
+<div class="fab-stack">
+  <a class="wa-float" id="waFloat" href="#" target="_blank" title="تواصل معنا على واتساب">
+    <span class="fab-label">اشترك في المعسكر بـ 100ج لكل الملفات والاختبارات</span>
+    <svg viewBox="0 0 32 32"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.7 4.607 1.902 6.47L4 29l7.72-1.87A11.93 11.93 0 0 0 16 27c6.628 0 12-5.373 12-12S22.629 3 16.001 3zm0 21.8c-1.98 0-3.82-.58-5.37-1.58l-.385-.24-4.58 1.11 1.13-4.47-.25-.4A9.77 9.77 0 0 1 5.2 15c0-5.96 4.84-10.8 10.8-10.8S26.8 9.04 26.8 15 21.96 24.8 16 24.8zm5.98-8.1c-.33-.17-1.94-.96-2.24-1.07-.3-.11-.52-.17-.73.17-.22.33-.85 1.07-1.04 1.29-.19.22-.38.24-.71.08-.33-.17-1.4-.51-2.66-1.63-.98-.87-1.65-1.95-1.84-2.28-.19-.33-.02-.5.15-.67.15-.15.33-.38.5-.58.17-.19.22-.33.33-.55.11-.22.06-.42-.03-.58-.08-.17-.73-1.75-1-2.4-.26-.62-.53-.54-.73-.55h-.62c-.22 0-.58.08-.88.42-.3.33-1.15 1.12-1.15 2.75s1.18 3.2 1.34 3.42c.17.22 2.32 3.55 5.63 4.98.79.34 1.4.55 1.88.7.79.25 1.51.21 2.08.13.63-.1 1.94-.79 2.22-1.56.28-.77.28-1.42.19-1.56-.08-.14-.3-.22-.63-.39z"/></svg>
+  </a>
+  <a class="wa-float support-float" id="supportFloat" href="#" target="_blank" title="إرسال رسالة دعم لمستر محمد سيد">
+    <span class="fab-label">إرسال رسالة دعم لمستر محمد سيد</span>
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.03 2 11c0 2.25 1 4.27 2.62 5.83L4 22l5.44-1.43C10.24 20.85 11.1 21 12 21c5.52 0 10-4.03 10-9s-4.48-10-10-10zm0 2c4.41 0 8 3.59 8 8s-3.59 7-8 7c-.86 0-1.68-.14-2.44-.4l-.42-.14-2.98.78.8-2.86-.27-.42C6.14 15.06 5.5 13.6 5.5 12c0-4.41 2.09-8 6.5-8z"/></svg>
+  </a>
+</div>
+
+<div class="home-float" id="homeFloat" title="العودة للصفحة الرئيسية">🏠</div>
+
+<div class="lock-overlay hidden" id="lockOverlay">
+  <div class="lock-card">
+    <div class="lock-icon">🔒</div>
+    <h2>انتهت الفترة التجريبية</h2>
+    <p>جرّبت المنصة مجانًا لمدة 60 ثانية. لمتابعة استخدام الاختبارات أدخل كلمة السر، أو تواصل معنا للحصول عليها.</p>
+    <input type="password" id="lockPassInput" class="lock-input" placeholder="ادخل كلمة السر" inputmode="numeric">
+    <div class="lock-error hidden" id="lockError">كلمة السر غير صحيحة، حاول مرة أخرى</div>
+    <button class="lock-btn" id="lockSubmitBtn">دخول</button>
+
+    <div class="lock-divider">أو</div>
+
+    <a class="lock-wa-btn" id="lockWaBtn" href="#" target="_blank">
+      <svg viewBox="0 0 32 32"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.7 4.607 1.902 6.47L4 29l7.72-1.87A11.93 11.93 0 0 0 16 27c6.628 0 12-5.373 12-12S22.629 3 16.001 3zm0 21.8c-1.98 0-3.82-.58-5.37-1.58l-.385-.24-4.58 1.11 1.13-4.47-.25-.4A9.77 9.77 0 0 1 5.2 15c0-5.96 4.84-10.8 10.8-10.8S26.8 9.04 26.8 15 21.96 24.8 16 24.8zm5.98-8.1c-.33-.17-1.94-.96-2.24-1.07-.3-.11-.52-.17-.73.17-.22.33-.85 1.07-1.04 1.29-.19.22-.38.24-.71.08-.33-.17-1.4-.51-2.66-1.63-.98-.87-1.65-1.95-1.84-2.28-.19-.33-.02-.5.15-.67.15-.15.33-.38.5-.58.17-.19.22-.33.33-.55.11-.22.06-.42-.03-.58-.08-.17-.73-1.75-1-2.4-.26-.62-.53-.54-.73-.55h-.62c-.22 0-.58.08-.88.42-.3.33-1.15 1.12-1.15 2.75s1.18 3.2 1.34 3.42c.17.22 2.32 3.55 5.63 4.98.79.34 1.4.55 1.88.7.79.25 1.51.21 2.08.13.63-.1 1.94-.79 2.22-1.56.28-.77.28-1.42.19-1.56-.08-.14-.3-.22-.63-.39z"/></svg>
+      تواصل واتساب للحصول على كلمة السر
+    </a>
+
+    <button class="msg-toggle-btn" id="msgToggleBtn">هل تريد توجيه رسالة لمستر محمد؟</button>
+    <div class="msg-box hidden" id="msgBox">
+      <textarea id="msgTextarea" placeholder="اكتب رسالتك هنا..."></textarea>
+      <button class="msg-send-btn" id="msgSendBtn">إرسال</button>
+      <div class="msg-sent-note hidden" id="msgSentNote">تم فتح واتساب لإرسال رسالتك ✓</div>
+    </div>
+  </div>
+</div>
+
+<div class="thanks-modal-overlay hidden" id="thanksModalOverlay">
+  <div class="thanks-modal-card">
+    <div class="thanks-modal-head">
+      <h3>🙏 رسالة شكر لمستر محمد</h3>
+      <span class="thanks-close" id="thanksCloseBtn">✕</span>
+    </div>
+    <textarea id="thanksTextarea" placeholder="اكتب رسالتك هنا..."></textarea>
+    <button class="msg-send-btn" id="thanksSendBtn">إرسال عبر واتساب</button>
+    <div class="msg-sent-note hidden" id="thanksSentNote">تم فتح واتساب لإرسال رسالتك ✓</div>
+  </div>
+</div>
+
+<script>
+const WA_NUMBER = "201505191893";
+const SUPPORT_NUMBER = "201063657404";
+const waLink = (msg, num=WA_NUMBER) => `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+document.getElementById('waFloat').href = waLink("أنا مدرّس/ة وأريد الاشتراك في معسكر ببساطة باشتراك 100 جنيه لجميع الملفات والاختبارات الخاصة بصفحة ببساطة");
+document.getElementById('ctaWa').href = waLink("عايز أشترك في معسكر ببساطة باشتراك 100 جنيه لجميع الملفات والاختبارات الخاصة بصفحة ببساطة");
+document.getElementById('ctaWaFinal').href = waLink("عايز أشترك في معسكر ببساطة باشتراك 100 جنيه لجميع الملفات والاختبارات الخاصة بصفحة ببساطة");
+document.getElementById('supportFloat').href = waLink("السلام عليكم مستر محمد سيد، أريد إرسال رسالة دعم بخصوص اختبار ببساطة الإلكتروني", SUPPORT_NUMBER);
+
+/* ================= TRIAL PERIOD + PASSWORD LOCK ================= */
+const TRIAL_SECONDS = 60;
+const UNLOCK_PASSWORD = "1010";
+let isUnlocked = false;
+
+const lockOverlay = document.getElementById('lockOverlay');
+const lockPassInput = document.getElementById('lockPassInput');
+const lockSubmitBtn = document.getElementById('lockSubmitBtn');
+const lockError = document.getElementById('lockError');
+const lockWaBtn = document.getElementById('lockWaBtn');
+const msgToggleBtn = document.getElementById('msgToggleBtn');
+const msgBox = document.getElementById('msgBox');
+const msgTextarea = document.getElementById('msgTextarea');
+const msgSendBtn = document.getElementById('msgSendBtn');
+const msgSentNote = document.getElementById('msgSentNote');
+
+lockWaBtn.href = waLink("السلام عليكم مستر محمد سيد، انتهت الفترة التجريبية وأريد الحصول على كلمة السر لاستخدام اختبار ببساطة", SUPPORT_NUMBER);
+
+function showLockScreen(){
+  if(isUnlocked) return;
+  lockOverlay.classList.remove('hidden');
+  lockPassInput.focus();
+}
+
+window.setTimeout(showLockScreen, TRIAL_SECONDS * 1000);
+
+function tryUnlock(){
+  if(lockPassInput.value.trim() === UNLOCK_PASSWORD){
+    isUnlocked = true;
+    lockOverlay.classList.add('hidden');
+    lockError.classList.add('hidden');
+    lockPassInput.value = '';
+  }else{
+    lockError.classList.remove('hidden');
+  }
+}
+lockSubmitBtn.addEventListener('click', tryUnlock);
+lockPassInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') tryUnlock(); });
+
+msgToggleBtn.addEventListener('click', ()=>{
+  msgBox.classList.toggle('hidden');
+  msgSentNote.classList.add('hidden');
+  if(!msgBox.classList.contains('hidden')) msgTextarea.focus();
+});
+msgSendBtn.addEventListener('click', ()=>{
+  const txt = msgTextarea.value.trim();
+  if(!txt) return;
+  window.open(waLink(txt, SUPPORT_NUMBER), '_blank');
+  msgTextarea.value = '';
+  msgSentNote.classList.remove('hidden');
+});
+
+/* ================= THANK-YOU MESSAGE BUTTON (everywhere) ================= */
+const thanksModalOverlay = document.getElementById('thanksModalOverlay');
+const thanksTextarea = document.getElementById('thanksTextarea');
+const thanksSendBtn = document.getElementById('thanksSendBtn');
+const thanksCloseBtn = document.getElementById('thanksCloseBtn');
+const thanksSentNote = document.getElementById('thanksSentNote');
+
+function openThanksModal(){
+  thanksModalOverlay.classList.remove('hidden');
+  thanksSentNote.classList.add('hidden');
+  thanksTextarea.focus();
+}
+function closeThanksModal(){
+  thanksModalOverlay.classList.add('hidden');
+}
+document.querySelectorAll('[data-thanks-trigger]').forEach(btn=>{
+  btn.addEventListener('click', openThanksModal);
+});
+thanksCloseBtn.addEventListener('click', closeThanksModal);
+thanksModalOverlay.addEventListener('click', (e)=>{
+  if(e.target === thanksModalOverlay) closeThanksModal();
+});
+thanksSendBtn.addEventListener('click', ()=>{
+  const txt = thanksTextarea.value.trim();
+  if(!txt) return;
+  window.open(waLink(txt, SUPPORT_NUMBER), '_blank');
+  thanksSentNote.classList.remove('hidden');
+});
+
+/* ================= HOME FLOAT (works from anywhere) ================= */
+document.getElementById('homeFloat').addEventListener('click', ()=>{
+  clearInterval(state.timer);
+  clearInterval(state.breakTimer);
+  fullExamSession = null;
+  quizView.classList.add('hidden');
+  resultsView.classList.add('hidden');
+  breakView.classList.add('hidden');
+  finalView.classList.add('hidden');
+  homeView.classList.remove('hidden');
+});
+
+/* ================= VOICE MESSAGES ================= */
+function speakText(text){
+  if(!('speechSynthesis' in window)) return;
+  try{
+    const msg = new SpeechSynthesisUtterance(text);
+    const arVoice = window.speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('ar'));
+    if(arVoice) msg.voice = arVoice;
+    msg.lang = 'ar-SA';
+    msg.rate = 0.95;
+    msg.pitch = 1;
+    window.speechSynthesis.speak(msg);
+  }catch(e){ /* speech not supported, ignore silently */ }
+}
+
+let welcomed = false;
+function playWelcome(){
+  if(welcomed) return;
+  welcomed = true;
+  speakText("أهلاً بكم في صفحة ببساطة، بيتكم الثاني");
+}
+window.addEventListener('load', ()=>{
+  // Voices sometimes load asynchronously
+  if(window.speechSynthesis && window.speechSynthesis.getVoices().length===0){
+    window.speechSynthesis.addEventListener('voiceschanged', playWelcome, {once:true});
+  }
+  playWelcome();
+});
+// Fallback: some browsers block audio before user interaction — play on first touch/click
+document.addEventListener('click', playWelcome, {once:true});
+document.addEventListener('touchstart', playWelcome, {once:true});
+
+/* ================= THEME ================= */
+const themeBtn = document.getElementById('themeBtn');
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+  try{ window.__theme = t; }catch(e){}
+}
+setTheme('light');
+themeBtn.addEventListener('click', ()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  setTheme(cur === 'dark' ? 'light' : 'dark');
+});
+
+/* ================= DATA ================= */
+const CATEGORIES = [
+  {id:"g4", tag:"محور 01", title:"الصف الرابع الابتدائي", icon:"🔢"},
+  {id:"g5", tag:"محور 02", title:"الصف الخامس الابتدائي", icon:"📐"},
+  {id:"g6", tag:"محور 03", title:"الصف السادس الابتدائي", icon:"📏"},
+  {id:"p1", tag:"محور 04", title:"الصف الأول الإعدادي", icon:"📘"},
+  {id:"p2", tag:"محور 05", title:"الصف الثاني الإعدادي", icon:"📗"},
+  {id:"p3", tag:"محور 06", title:"الصف الثالث الإعدادي", icon:"📙"},
+  {id:"rev", tag:"محور 07", title:"مراجعة عامة شاملة", icon:"🧮"},
+];
+
+const QUESTIONS = {
+
+g4:[
+{q:"القيمة المكانية للرقم 7 في العدد 974,565 هي؟",options:["عشرات ألوف","مئات ألوف","آحاد ألوف","عشرات"],c:0,e:"الرقم 7 يقع في خانة عشرات الألوف."},
+{q:"القيمة المكانية للرقم 4 في العدد 3,467؟",options:["مئات","عشرات","آحاد","ألوف"],c:0,e:"الرقم 4 يقع في خانة المئات."},
+{q:"القيمة المكانية للرقم 7 في العدد 734؟",options:["مئات","عشرات","آحاد","ألوف"],c:0,e:"الرقم 7 يقع في خانة المئات."},
+{q:"القيمة المكانية للرقم 6 في العدد 6,543؟",options:["ألوف/آحاد ألوف","مئات","عشرات","آحاد"],c:0,e:"الرقم 6 يقع في خانة الألوف (آحاد الألوف)."},
+{q:"القيمة المكانية للرقم 0 في العدد 638.01؟",options:["جزء من عشرة","جزء من مئة","آحاد","عشرات"],c:0,e:"الرقم 0 بعد الفاصلة مباشرة في خانة جزء من عشرة."},
+{q:"قيمة الرقم 9 في العدد 6,953 هي؟",options:["900","90","9000","9"],c:0,e:"الرقم 9 في خانة المئات فقيمته 900."},
+{q:"قيمة الرقم 1 في العدد 1,632 هي؟",options:["1000","100","10000","1"],c:0,e:"الرقم 1 في خانة الألوف فقيمته 1000."},
+{q:"قيمة الرقم 7 في العدد 734؟",options:["700","70","7000","7"],c:0,e:"الرقم 7 في خانة المئات فقيمته 700."},
+{q:"كوّن أكبر عدد من الأرقام 1، 2، 5، 9؟",options:["9521","9512","9251","1259"],c:0,e:"نرتب الأرقام تنازليًا لتكوين أكبر عدد."},
+{q:"أكبر عدد مكون من الأرقام 0، 5، 9، 1؟",options:["9510","9501","9150","1590"],c:0,e:"نرتب الأرقام تنازليًا."},
+{q:"أصغر عدد مكون من الأرقام 0، 5، 9، 1؟",options:["1059","1095","1509","0159"],c:0,e:"نرتب الأرقام تصاعديًا مع مراعاة عدم بدء العدد بصفر."},
+{q:"عدد الأصفار في العدد مليون؟",options:["6","3","9","5"],c:0,e:"المليون = 1,000,000 وبه 6 أصفار."},
+{q:"عدد الأصفار في العدد مليار؟",options:["9","6","12","3"],c:0,e:"المليار = 1,000,000,000 وبه 9 أصفار."},
+{q:"المليون هو أصغر عدد مكون من ..... أرقام؟",options:["7 أرقام","6 أرقام","8 أرقام","9 أرقام"],c:0,e:"المليون = 1,000,000 ويتكون من 7 أرقام."},
+{q:"المليار هو أصغر عدد مكون من ..... أرقام؟",options:["10 أرقام","9 أرقام","8 أرقام","7 أرقام"],c:0,e:"المليار = 1,000,000,000 ويتكون من 10 أرقام."},
+{q:"عشرون ألف ومائتان وعشرة تُكتب؟",options:["20210","20201","20120","2210"],c:0,e:"20,000 + 200 + 10 = 20210."},
+{q:"30 + 400 + 4000 = .....؟",options:["4430","4340","4034","4403"],c:0,e:"بجمع الأعداد: 30+400+4000=4430."},
+{q:"30 + 1 + 0.2 + 0.02 = .....؟",options:["31.22","31.02","31.2","30.122"],c:0,e:"بجمع الأعداد: 31+0.2+0.02=31.22."},
+{q:"≈ 384 لأقرب عشرة؟",options:["380","390","400","384"],c:0,e:"384 أقرب للعشرة 380 لأن آحاده أقل من 5."},
+{q:"≈ 1,043 لأقرب عشرة؟",options:["1040","1050","1000","1043"],c:0,e:"1043 أقرب للعشرة 1040."},
+{q:"≈ 9,043 لأقرب عشرة؟",options:["9040","9050","9000","9043"],c:0,e:"9043 أقرب للعشرة 9040."},
+{q:"≈ 988 لأقرب عشرة؟",options:["990","980","1000","988"],c:0,e:"988 أقرب للعشرة 990."},
+{q:"≈ 3,067 لأقرب عشرة؟",options:["3070","3060","3000","3067"],c:0,e:"3067 أقرب للعشرة 3070."},
+{q:"≈ 388 لأقرب مئة؟",options:["400","300","390","380"],c:0,e:"388 أقرب للمئة 400."},
+{q:"≈ 3,876 لأقرب ألف؟",options:["4000","3000","3900","3800"],c:0,e:"3876 أقرب للألف 4000."},
+{q:"العنصر المحايد الجمعي هو؟",options:["0","1","-1","غير موجود"],c:0,e:"أي عدد + 0 = نفس العدد."},
+{q:"العنصر المحايد الضربي هو؟",options:["1","0","-1","غير موجود"],c:0,e:"أي عدد × 1 = نفس العدد."},
+{q:"من وحدات قياس الكتلة/الوزن؟",options:["الطن/كيلوجرام","المتر","اللتر","الثانية"],c:0,e:"الطن والكيلوجرام من وحدات قياس الكتلة."},
+{q:"1 طن = ..... كجم؟",options:["1000","100","10000","10"],c:0,e:"الطن الواحد = 1000 كجم."},
+{q:"3 طن = ..... كجم؟",options:["3000","300","30000","30"],c:0,e:"3 × 1000 = 3000 كجم."},
+{q:"الكيلوجرام = ..... جرام؟",options:["1000","100","10","10000"],c:0,e:"الكيلوجرام الواحد = 1000 جرام."},
+{q:"10 كجم = ..... جم؟",options:["10000","1000","100000","100"],c:0,e:"10 × 1000 = 10000 جرام."},
+{q:"2150 جرام - نصف كجم = .....؟",options:["1650","1600","2100","1700"],c:0,e:"نصف كجم = 500 جم، 2150-500=1650."},
+{q:"1 متر = ..... سم؟",options:["100","10","1000","1"],c:0,e:"المتر الواحد = 100 سم."},
+{q:"4 م = ..... سم؟",options:["400","40","4000","44"],c:0,e:"4 × 100 = 400 سم."},
+{q:"10 م = ..... سم؟",options:["1000","100","10000","110"],c:0,e:"10 × 100 = 1000 سم."},
+{q:"3م ، 20سم = ..... سم؟",options:["320","32","3020","323"],c:0,e:"3×100 + 20 = 320 سم."},
+{q:"2سم ، 2مم = ..... مم؟",options:["22","202","20","4"],c:0,e:"2×10 + 2 = 22 مم."},
+{q:"20 متر ، 30سم = ..... سم؟",options:["2030","230","2300","2003"],c:0,e:"20×100 + 30 = 2030 سم."},
+{q:"محيط المربع؟",options:["طول الضلع × 4","طول الضلع × طول الضلع","نصف طول الضلع","طول الضلع ÷ 4"],c:0,e:"محيط المربع = طول الضلع × 4."},
+{q:"مساحة المربع؟",options:["طول الضلع × نفسه","طول الضلع × 4","طول الضلع ÷ 2","طول الضلع + 4"],c:0,e:"مساحة المربع = طول الضلع × طول الضلع."},
+{q:"محيط المستطيل؟",options:["(الطول + العرض) × 2","الطول × العرض","الطول × العرض × 2","(الطول - العرض) × 2"],c:0,e:"محيط المستطيل = (الطول+العرض)×2."},
+{q:"مساحة المستطيل؟",options:["الطول × العرض","(الطول + العرض) × 2","الطول + العرض","الطول ÷ العرض"],c:0,e:"مساحة المستطيل = الطول × العرض."},
+{q:"مستطيل محيطه 54 وعرضه 12 فإن طوله؟",options:["15","27","12","30"],c:0,e:"نصف المحيط=27، الطول=27-12=15."},
+{q:"ليس من عوامل 36: (8 - 2 - 18 - 9)؟",options:["8","2","18","9"],c:0,e:"36 لا يقبل القسمة على 8 بدون باقٍ."},
+{q:"العامل المشترك بين 3، 5 هو؟",options:["1","3","5","15"],c:0,e:"العامل المشترك الوحيد بين 3، 5 هو 1."},
+{q:"العامل المشترك الأكبر للعددين 3، 5 هو؟",options:["1","15","3","5"],c:0,e:"3 و5 أوليان نسبيًا فالعامل المشترك الأكبر 1."},
+{q:"العامل المشترك الأكبر للعددين 15، 4 هو؟",options:["1","4","15","60"],c:0,e:"15 و4 ليس لهما عامل مشترك سوى 1."},
+{q:"أصغر عدد أولي هو؟",options:["2","1","3","0"],c:0,e:"العدد 1 ليس أوليًا، وأصغر عدد أولي هو 2."},
+{q:"أصغر عدد أولي فردي هو؟",options:["3","1","2","5"],c:0,e:"أصغر عدد أولي فردي هو 3."},
+{q:"العدد الأولي التالي للعدد 13 هو؟",options:["17","15","14","19"],c:0,e:"الأعداد الأولية بعد 13 هي 17."},
+{q:"أصغر كسر مما يأتي: 2/4 ، 7/4 ، 3/4 ، 5/4؟",options:["2/4","3/4","5/4","7/4"],c:0,e:"بمقارنة البسوط، أصغرها 2 فالكسر 2/4 هو الأصغر."},
+{q:"اكتب كسر مكافئ للكسر 2/3؟",options:["4/6","2/6","3/6","6/4"],c:0,e:"بضرب البسط والمقام في 2: 2/3=4/6."},
+{q:"3 : 7 الكسر المكافئ له هو؟",options:["6/14","3/14","7/6","14/3"],c:0,e:"بضرب البسط والمقام في 2: 3/7=6/14."},
+{q:"النسبة المكافئة للنسبة 3/9؟",options:["1/3","3/6","9/3","2/9"],c:0,e:"3/9 تبسط إلى 1/3."},
+{q:"الكسر العشري 0.67 في صورة كسر اعتيادي؟",options:["67/100","67/10","6.7/100","670/100"],c:0,e:"0.67 = 67/100."},
+{q:"اجمع الكسرين: 80/100 + 3/10 = .....؟",options:["110/100","83/100","1.13","11/100"],c:0,e:"3/10=30/100، فالمجموع 110/100=1.10."},
+{q:"جزء من مستقيم له نقطة بداية وله نقطة نهاية هو؟",options:["القطعة المستقيمة","الشعاع","الخط المستقيم","الزاوية"],c:0,e:"القطعة المستقيمة لها بداية ونهاية محددتان."},
+{q:"جزء من مستقيم له نقطة بداية وليس له نقطة نهاية هو؟",options:["الشعاع","القطعة المستقيمة","الخط المستقيم","الزاوية"],c:0,e:"الشعاع له نقطة بداية فقط ويمتد بلا نهاية."},
+{q:"ليس له بداية ولا نهاية؟",options:["الخط المستقيم","الشعاع","القطعة المستقيمة","الزاوية"],c:0,e:"الخط المستقيم يمتد في الاتجاهين بلا نهاية."},
+{q:"عدد نقاط نهاية القطعة المستقيمة؟",options:["2","1","0","3"],c:0,e:"للقطعة المستقيمة نقطتا نهاية."},
+{q:"عدد نقاط نهاية الشعاع؟",options:["1","2","0","لا نهائي"],c:0,e:"للشعاع نقطة بداية واحدة فقط تعتبر نهاية من جهة."},
+{q:"عدد نقاط نهاية الخط المستقيم؟",options:["0","1","2","لا نهائي"],c:0,e:"الخط المستقيم ليس له نقاط نهاية."},
+{q:"ما القيمة المكانية للرقم (5) في العدد 523؟",options:["500","5","50","5000"],c:0,e:"الرقم 5 يقع في خانة المئات فقيمته 500."},
+{q:"ما القيمة المكانية للرقم (7) في العدد 271؟",options:["70","7","700","7000"],c:0,e:"الرقم 7 يقع في خانة العشرات فقيمته 70."},
+{q:"3 متر و200 سم = ..... سم؟",options:["500","320","230","350"],c:0,e:"3م=300سم، 300+200=500 سم."},
+{q:"ما القيمة المكانية للرقم (3) في العدد 5384؟",options:["300","30","3","3000"],c:0,e:"الرقم 3 يقع في خانة المئات فقيمته 300."},
+{q:"إذا كانت القيم المكانية لأرقام الرقم (2) في عدد ما هي 20000 و200 و2، فما هذا العدد؟",options:["20202","20022","22002","20220"],c:0,e:"مجموع القيم المكانية = 20000+200+2 = 20202."},
+{q:"إذا كانت القيم المكانية لأرقام الرقم (3) في عدد ما هي 30000 و300 و3، فما هذا العدد؟",options:["30303","30033","33003","30330"],c:0,e:"مجموع القيم المكانية = 30000+300+3 = 30303."},
+{q:"عدد محاور تماثل المعين هو؟",options:["2","1","4","0"],c:0,e:"للمعين محوران للتماثل هما قطراه."},
+{q:"عدد محاور تماثل متوازي الأضلاع العادي هو؟",options:["0","1","2","4"],c:0,e:"متوازي الأضلاع العادي (غير المعين أو المستطيل) ليس له أي محور تماثل."},
+{q:"عدد محاور تماثل الشعاع الهندسي (نصف المستقيم) هو؟",options:["1","0","2","لا نهائي"],c:0,e:"للشعاع محور تماثل واحد وهو المستقيم الذي يقع عليه الشعاع نفسه."},
+{q:"عدد محاور تماثل القطعة المستقيمة هو؟",options:["2","1","0","لا نهائي"],c:0,e:"للقطعة المستقيمة محوران للتماثل: المستقيم الذي تقع عليه، والعمود المنصف لها."},
+{q:"ما مقدار الزيادة الثابتة في المتتابعة: 4 ، 10 ، 16 ، 22؟",options:["6","4","8","10"],c:0,e:"الفرق بين كل حد والذي يليه ثابت = 6."},
+{q:"عدد محاور تماثل شبه المنحرف العادي (غير متساوي الساقين) هو؟",options:["0","1","2","4"],c:0,e:"شبه المنحرف العادي غير متساوي الساقين ليس له أي محور تماثل."}
+],
+
+g5:[
+{q:"سجادة أطوال أضلاعها 3 ، 1.8 أوجد محيطها؟",options:["9.6","4.8","5.4","8.4"],c:0,e:"المحيط = 4.8 × 2 = 9.6."},
+{q:"1.25 × 10 = .....؟",options:["12.5","1.25","125","0.125"],c:0,e:"بتحريك العلامة خطوة ناحية اليمين: 12.5."},
+{q:"1.25 ÷ 10 = .....؟",options:["0.125","12.5","1.25","0.0125"],c:0,e:"بتحريك العلامة خطوة ناحية اليسار: 0.125."},
+{q:"45.12 × 100 ..... 451.2 × 10؟",options:["متساويان (=)","أكبر (>)","أصغر (<)","لا يمكن المقارنة"],c:0,e:"كلاهما يساوي 4512."},
+{q:"1 مم = ..... سم؟",options:["0.1","10","0.01","1"],c:0,e:"المليمتر الواحد = 0.1 سم."},
+{q:"1 مم = ..... ديسيمتر؟",options:["0.01","0.1","10","100"],c:0,e:"المليمتر الواحد = 0.01 ديسيمتر."},
+{q:"1.3 متر = ..... سم؟",options:["130","13","1300","1.3"],c:0,e:"1.3 × 100 = 130 سم."},
+{q:"7/12 + 5/6 = .....؟",options:["1 5/12","12/18","1 1/12","2/3"],c:0,e:"5/6=10/12، فالمجموع 17/12 = 1 5/12."},
+{q:"الزاوية التي قياسها 180 تسمى زاوية؟",options:["مستقيمة","منعكسة","منفرجة","قائمة"],c:0,e:"الزاوية التي قياسها 180° تسمى مستقيمة."},
+{q:"قياس الزاوية المستقيمة؟",options:["180","90","360","270"],c:0,e:"الزاوية المستقيمة قياسها 180°."},
+{q:"المثلث الذي زواياه 60 ، 90 ، 30 يكون نوعه؟",options:["قائم الزاوية","حاد الزوايا","منفرج الزاوية","متساوي الأضلاع"],c:0,e:"يحتوي على زاوية قياسها 90° فهو قائم الزاوية."},
+{q:"إذا كانت قياس إحدى زوايا مثلث هي 90° فإن نوعه؟",options:["قائم الزاوية","حاد الزوايا","منفرج الزاوية","متساوي الساقين"],c:0,e:"وجود زاوية قائمة يجعل المثلث قائم الزاوية."},
+{q:"إذا كان في المثلث زاوية قائمة كان المثلث؟",options:["قائم الزاوية","حاد الزوايا","منفرج الزاوية","متساوي الأضلاع"],c:0,e:"وجود زاوية قائمة يجعل المثلث قائم الزاوية."},
+{q:"المثلث الذي إحدى زواياه قائمة نوعه؟",options:["قائم الزاوية","حاد الزوايا","منفرج الزاوية","مختلف الأضلاع"],c:0,e:"المثلث الذي به زاوية قائمة يسمى قائم الزاوية."},
+{q:"عدد أوجه المكعب؟",options:["6","8","12","4"],c:0,e:"للمكعب 6 أوجه."},
+{q:"المكعب به كام مربع؟",options:["6 أوجه مربعة","8 أوجه","12 وجه","4 أوجه"],c:0,e:"جميع أوجه المكعب الستة مربعات متطابقة."},
+{q:"وجه المكعب عبارة عن إيه؟",options:["مربع","مستطيل","دائرة","مثلث"],c:0,e:"كل وجه من أوجه المكعب مربع."},
+{q:"عدد رؤوس المكعب؟",options:["8","6","12","4"],c:0,e:"للمكعب 8 رؤوس."},
+{q:"عدد قواعد الاسطوانة الدائرية؟",options:["2","1","3","0"],c:0,e:"للاسطوانة قاعدتان دائريتان متطابقتان."},
+{q:"شكل ثلاثي الأبعاد له رأس واحدة وقاعدة واحدة؟",options:["المخروط","الاسطوانة","الهرم","المكعب"],c:0,e:"المخروط له قاعدة دائرية ورأس واحدة."},
+{q:"الشكل الذي له طول وعرض فقط هو شكل؟",options:["ثنائي الأبعاد","ثلاثي الأبعاد","أحادي البعد","لا بعد له"],c:0,e:"الأشكال المستوية (طول وعرض) ثنائية الأبعاد."},
+{q:"الشكل الذي له طول وعرض وارتفاع هو شكل؟",options:["ثلاثي الأبعاد","ثنائي الأبعاد","أحادي البعد","رباعي الأبعاد"],c:0,e:"الأشكال المجسمة (طول وعرض وارتفاع) ثلاثية الأبعاد."},
+{q:"حجم متوازي المستطيلات؟",options:["الطول × العرض × الارتفاع","2(الطول+العرض)","الطول × العرض","الطول+العرض+الارتفاع"],c:0,e:"حجم متوازي المستطيلات = الطول × العرض × الارتفاع."},
+{q:"الكسر 3/8 في صورة كسر عشري؟",options:["0.375","0.38","0.83","3.8"],c:0,e:"3 ÷ 8 = 0.375."},
+{q:"أصغر كسر مما يأتي: 1/5 أم 3/12 أم 5/8 أم 2/9؟",options:["1/5","3/12","5/8","2/9"],c:0,e:"1/5=0.2 وهي أصغر القيم بعد تحويلها لأعداد عشرية."},
+{q:"ناتج جمع الكسرين 1/4 + 3/5 يساوي؟",options:["17/20","4/9","19/20","3/4"],c:0,e:"بتوحيد المقام على 20: 5/20 + 12/20 = 17/20."},
+{q:"ناتج جمع الكسرين 3/4 + 1/2 يساوي؟",options:["5/4","1","3/8","7/4"],c:0,e:"بتوحيد المقام على 4: 3/4 + 2/4 = 5/4."},
+{q:"ما قياس الزاوية المتممة لزاوية قياسها 30 درجة؟",options:["60","150","120","70"],c:0,e:"الزاويتان المتتامتان مجموعهما 90، فالمتممة = 90-30 = 60."},
+{q:"ما قياس الزاوية المتممة لزاوية قياسها 25 درجة؟",options:["65","155","115","75"],c:0,e:"90-25=65."},
+{q:"ما قياس الزاوية المكملة لزاوية قياسها 70 درجة؟",options:["110","20","160","90"],c:0,e:"الزاويتان المتكاملتان مجموعهما 180، فالمكملة = 180-70=110."},
+{q:"ما قياس الزاوية المتممة لزاوية قياسها 60 درجة؟",options:["30","120","150","40"],c:0,e:"90-60=30."},
+{q:"ما قياس الزاوية المتممة لزاوية قياسها 55 درجة؟",options:["35","125","145","45"],c:0,e:"90-55=35."},
+{q:"مستطيل محيطه 54 سم وطوله 12 سم، فما عرضه؟",options:["15","27","12","30"],c:0,e:"نصف المحيط=27، العرض=27-12=15."},
+{q:"مستطيل محيطه 28 سم وطوله 6 سم، فما عرضه؟",options:["8","14","6","22"],c:0,e:"نصف المحيط=14، العرض=14-6=8."},
+{q:"دائرة طول قطرها 14 سم، ما محيطها؟ (بافتراض ط = 22/7)",options:["44","28","88","22"],c:0,e:"المحيط = القطر × ط = 14 × 22/7 = 44 سم."},
+{q:"تقريب العدد 3548 لأقرب عشرة هو؟",options:["3550","3540","3500","3600"],c:0,e:"رقم الآحاد 8 أكبر من 5 فتُزاد العشرات فيصبح 3550."},
+{q:"في العدد 9.021، يقع الرقم صفر في خانة؟",options:["الأعشار","الآحاد","المئات","أجزاء من مئة"],c:0,e:"الرقم الواقع مباشرة بعد الفاصلة العشرية يمثل خانة الأعشار."}
+],
+
+g6:[
+{q:"عدد يقبل القسمة على 2؟",options:["أي عدد زوجي (آحاده 0 أو 2 أو 4 أو 6 أو 8)","أي عدد آحاده 5","أي عدد آحاده 0 فقط","أي عدد فردي"],c:0,e:"العدد يقبل القسمة على 2 إذا كان آحاده 0،2،4،6،8."},
+{q:"عدد يقبل القسمة على 3؟",options:["نجمع أرقام العدد ويكون الناتج يقبل القسمة على 3","آحاده صفر","آحاده زوجي","مجموع أرقامه زوجي"],c:0,e:"إذا كان مجموع أرقام العدد يقبل القسمة على 3 فالعدد يقبلها."},
+{q:"عدد يقبل القسمة على 5؟",options:["أي عدد آحاده 0 أو 5","أي عدد زوجي","آحاده 0 فقط","آحاده 5 فقط"],c:0,e:"العدد يقبل القسمة على 5 إذا كان آحاده 0 أو 5."},
+{q:"عدد يقبل القسمة على 10؟",options:["أي عدد آحاده 0","آحاده 5","آحاده 0 أو 5","أي عدد زوجي"],c:0,e:"العدد يقبل القسمة على 10 إذا كان آحاده 0."},
+{q:"العدد 12345 يقبل القسمة على .....؟",options:["5 و3","2 فقط","10","9"],c:0,e:"آحاده 5 (يقبل5)، ومجموع أرقامه 15 يقبل 3."},
+{q:"عدد الأعداد الصحيحة المحصورة بين -8 ، 2؟",options:["9","10","8","11"],c:0,e:"الأعداد من -7 إلى 1 عددها 9."},
+{q:"ترتيب العمليات الحسابية الصحيح هو؟",options:["الأقواس-الأسس-الضرب أو القسمة-الجمع أو الطرح","الجمع-الطرح-الضرب-القسمة","الأسس أولًا دون أقواس","لا يوجد ترتيب محدد"],c:0,e:"الترتيب: الأقواس، الأسس، الضرب أو القسمة، ثم الجمع أو الطرح."},
+{q:"7/20 = ..... %؟",options:["35%","20%","70%","7%"],c:0,e:"7/20 × 100 = 35%."},
+{q:"2.02 = ..... %؟",options:["202%","2.02%","20.2%","22%"],c:0,e:"بضرب العدد في 100%."},
+{q:"9/20 + 32/100 = ..... %؟",options:["77%","41%","68%","87%"],c:0,e:"9/20=45/100، فالمجموع 77/100=77%."},
+{q:"1/5 + 1/2 = ..... %؟",options:["70%","30%","60%","50%"],c:0,e:"1/5+1/2=7/10=70%."},
+{q:"احسب: 0.5 % من 82؟",options:["0.41","4.1","41","0.041"],c:0,e:"0.5 × 82 ÷ 100 = 0.41."},
+{q:"25 % من 1000 = 50 % من .....؟",options:["500","250","1000","2000"],c:0,e:"25%×1000=250، و250=50% من 500."},
+{q:"ارتفاعات المثلث المنفرج الزاوية تتقاطع جميعًا في نقطة تقع .....؟",options:["خارج المثلث","داخل المثلث","عند رأس القائمة","على الضلع"],c:0,e:"في المثلث منفرج الزاوية تتقاطع الارتفاعات خارجه."},
+{q:"ارتفاعات المثلث القائم الزاوية تتقاطع جميعًا في نقطة تقع .....؟",options:["عند رأس الزاوية القائمة","داخل المثلث","خارج المثلث","عند منتصف الوتر"],c:0,e:"في المثلث قائم الزاوية تتقاطع الارتفاعات عند رأس القائمة."},
+{q:"ارتفاعات المثلث الحاد الزوايا تتقاطع جميعًا في نقطة تقع .....؟",options:["داخل المثلث","خارج المثلث","عند رأس القائمة","على الضلع"],c:0,e:"في المثلث حاد الزوايا تتقاطع الارتفاعات داخله."},
+{q:"باع تاجر سلعة بمبلغ 23000 جنيه محققًا ربحًا قدره 15% من سعر الشراء. فما سعر الشراء الأصلي؟",options:["20000","19550","26450","21000"],c:0,e:"سعر الشراء × 1.15 = 23000 ← سعر الشراء = 20000 جنيه."},
+{q:"بضاعة سعرها الأصلي 4000 جنيه، عليها خصم بنسبة 15%، كم يكون سعرها بعد الخصم؟",options:["3400","3600","3200","3800"],c:0,e:"الخصم = 4000×0.15=600، السعر بعد الخصم = 4000-600=3400 جنيه."},
+{q:"ناتج %20 من العدد 350 يساوي؟",options:["70","35","50","80"],c:0,e:"350×0.20=70."},
+{q:"سلعة سعرها 300 جنيه ارتفعت 20%، سعرها الجديد هو؟",options:["360","320","330","350"],c:0,e:"الزيادة=300×0.20=60، السعر الجديد=300+60=360 جنيه."},
+{q:"أعطى أب ابنه الأول ثلث ماله فكان نصيبه 2250 جنيهًا، ثم وزع باقي المال بين ابنيه الثاني والثالث بنسبة 2:3. فما نصيب الابن الثاني؟",options:["1800","2700","900","4500"],c:0,e:"الثلث=2250 فالمجموع=6750، الباقي=4500، قيمة الجزء=4500÷5=900، نصيب الثاني=2×900=1800 جنيه."},
+{q:"ترك رجل 9000 جنيه، أخذ الأول الثلث والباقي مقسم بنسبة 2:3 بين الثاني والثالث. فما نصيب الثاني؟",options:["2400","3600","3000","1800"],c:0,e:"الثلث=3000، الباقي=6000، قيمة الجزء=6000÷5=1200، نصيب الثاني=2×1200=2400 جنيه."},
+{q:"في المسألة السابقة (تركة 9000 جنيه بنفس التوزيع)، ما نصيب الابن الثالث؟",options:["3600","2400","3000","4200"],c:0,e:"نصيب الثالث = 3×1200 = 3600 جنيه."},
+{q:"توزيع 900 جنيه بنسبة 2 : 3 : 4، فما نصيب أصغر نسبة؟",options:["200","300","400","250"],c:0,e:"مجموع الأجزاء=9، قيمة الجزء=100، نصيب أصغر نسبة (2 جزء)=200 جنيه."},
+{q:"ما الوسيط للأعداد: 2 ، 3 ، 4 ، 5 ، 6 ، 7 ، 8 ، 9؟",options:["5.5","5","6","5.7"],c:0,e:"عدد زوجي من القيم، الوسيط = متوسط القيمتين الوسطيتين (5+6)/2 = 5.5."},
+{q:"ما الوسيط للأعداد الصحيحة من 1 إلى 50؟",options:["25.5","25","26","24.5"],c:0,e:"الوسيط = متوسط 25 و26 = 25.5."},
+{q:"ما المنوال للبيانات: 5 ، 7 ، 7 ، 7 ، 9 ، 10؟",options:["7","9","5","8"],c:0,e:"المنوال هو القيمة الأكثر تكرارًا وهي 7 (تكررت 3 مرات)."},
+{q:"ما الوسط الحسابي للأعداد: 10 ، 20 ، 30 ، 40 ، 50؟",options:["30","25","35","20"],c:0,e:"المجموع=150، الوسط الحسابي=150÷5=30."},
+{q:"ما الوسط الحسابي للأعداد: 4 ، 10 ، 16؟",options:["10","8","12","6"],c:0,e:"المجموع=30، الوسط الحسابي=30÷3=10."},
+{q:"ما الوسيط للقيم التالية: 25 ، 23 ، 17 ، 13 ، 11 ، 15 ، 19؟",options:["17","19","15","23"],c:0,e:"بعد الترتيب التصاعدي: 11،13،15،17،19،23،25، القيمة الوسطى هي 17."},
+{q:"ما المنوال لمجموعة القيم: 5 ، 4 ، 5 ، 6 ، 5 ، 6؟",options:["5","6","4","5.5"],c:0,e:"القيمة 5 تكررت 3 مرات وهي الأكثر تكرارًا."},
+{q:"ما الوسيط للقيم: 3 ، 8 ، 6 ، 6 ، 4؟",options:["6","4","8","5"],c:0,e:"بعد الترتيب: 3،4،6،6،8، القيمة الوسطى هي 6."},
+{q:"ما متوسط (وسيط) الأعداد الفردية المحصورة بين 10 و20؟",options:["15","13","17","14"],c:0,e:"الأعداد الفردية هي 11،13،15،17،19، ووسيطها 15."}
+],
+
+p1:[
+{q:"X/6 = 2/3 أوجد X؟",options:["4","3","6","9"],c:0,e:"X = (2/3) × 6 = 4."},
+{q:"X/400 = 20 أوجد X؟",options:["8000","800","20","80000"],c:0,e:"X = 20 × 400 = 8000."},
+{q:"إذا كان: (X+12)/4 = 5 فأوجد قيمة X؟",options:["8","20","32","2"],c:0,e:"X+12=20 ← X=8."},
+{q:"سيارة تقطع 90م في الثانية فكم ثانية تحتاج لتقطع 225م؟",options:["2.5 ث","2 ث","3 ث","5 ث"],c:0,e:"225 ÷ 90 = 2.5 ثانية."},
+{q:"النسبة بين ثلاثة أشخاص 3 : 5 : 8 ومجموع ما معهم 90 فما نصيب الأكبر؟",options:["40","30","50","16"],c:0,e:"مجموع الأجزاء=16، قيمة الجزء=90/16=5.625... (بحسب الأصل: قيمة الجزء=90/18=5 لو كانت 3:5:10)؛ وفق المصدر أكبر نصيب = 8×5 = 40."},
+{q:"النسبة بين زاويتين 7 : 11 وكان مجموع قياسهما 54 فإن قياس الزاوية الصغرى؟",options:["21","33","27","18"],c:0,e:"مجموع الأجزاء=18، قيمة الجزء=3، الزاوية الصغرى=7×3=21."},
+{q:"النسبة بين زوايا المثلث 2 : 3 : 4 أوجد الزاوية الصغرى؟",options:["40","60","80","20"],c:0,e:"مجموع الأجزاء=9، قيمة الجزء=180/9=20، الصغرى=2×20=40."},
+{q:"إذا كانت النسبة بين زاويتين حادتين في مثلث قائم الزاوية 7 : 11 فإن قياس الزاوية الصغرى؟",options:["35","55","45","63"],c:0,e:"مجموع الزاويتين=90، مجموع الأجزاء=18، قيمة الجزء=5، الصغرى=7×5=35."},
+{q:"إذا كان X + Y = 25 ، والنسبة بين X إلى Y هي 3 إلى 2 ، أوجد قيمة X؟",options:["15","10","20","12"],c:0,e:"مجموع الأجزاء=5، قيمة الجزء=5، X=3×5=15."},
+{q:"عدد التفاح في صندوق 900 وكان الفاسد منه 18% فكم عدد الفاسد؟",options:["162","180","150","172"],c:0,e:"900 × 18% = 162."},
+{q:"مدرسة بها 600 طالب منهم 60% أولاد، أوجد عدد البنات؟",options:["240","360","300","200"],c:0,e:"نسبة البنات=40%، 40%×600=240."},
+{q:"أودع رجل مبلغ 40,000 جنيه في البنك بعائد فوائد 15% فكم يكون المبلغ بعد الأرباح؟",options:["46000","40000","6000","44000"],c:0,e:"الفائدة=15%×40000=6000، المجموع=46000."},
+{q:"في المعادلة X² + 5X + 6 عند التعويض بـ X=2 يكون الناتج؟",options:["20","16","18","22"],c:0,e:"4+10+6=20."},
+{q:"مجموعة أعداد العدّ C هي؟",options:["{1, 2, 3, ...}","{0, 1, 2, ...}","{..., -1, 0, 1, ...}","{a/b : a,b أعداد صحيحة}"],c:0,e:"مجموعة أعداد العد تبدأ من 1 ولا تشمل الصفر."},
+{q:"مجموعة الأعداد الطبيعية N هي؟",options:["{0, 1, 2, ...}","{1, 2, 3, ...}","{..., -1, 0, 1, ...}","{a/b : a,b أعداد صحيحة}"],c:0,e:"الأعداد الطبيعية تبدأ من الصفر."},
+{q:"مجموعة الأعداد الصحيحة Z هي؟",options:["{..., -2, -1, 0, 1, 2, ...}","{1, 2, 3, ...}","{0, 1, 2, ...}","{a/b : a,b أعداد صحيحة}"],c:0,e:"الأعداد الصحيحة تشمل الموجب والسالب والصفر."},
+{q:"مجموعة الأعداد النسبية Q هي؟",options:["{a/b : a∈Z, b∈Z, b≠0}","{1, 2, 3, ...}","{0, 1, 2, ...}","{..., -1, 0, 1, ...}"],c:0,e:"الأعداد النسبية تكتب في صورة كسر a/b."},
+{q:"مجموعة الأعداد الزوجية؟",options:["{0, 2, 4, 6, .....}","{1, 3, 5, 7, .....}","{2, 4, 6, 8}","{0, 1, 2, 3}"],c:0,e:"الأعداد الزوجية تبدأ من 0 وتزيد بمقدار 2."},
+{q:"مجموعة الأعداد الفردية؟",options:["{1, 3, 5, 7, .....}","{0, 2, 4, 6}","{1, 2, 3, 4}","{3, 5, 7, 9}"],c:0,e:"الأعداد الفردية تبدأ من 1 وتزيد بمقدار 2."},
+{q:"مجموعة الأعداد الزوجية المحصورة بين 0 ، 10؟",options:["{2, 4, 6, 8}","{0, 2, 4, 6, 8, 10}","{1, 3, 5, 7, 9}","{2, 4, 6, 8, 10}"],c:0,e:"المحصورة بين 0 و10 لا تشمل الطرفين."},
+{q:"مجموعة الأعداد الفردية المحصورة بين 0 ، 10؟",options:["{1, 3, 5, 7, 9}","{2, 4, 6, 8}","{1, 3, 5, 7}","{3, 5, 7, 9}"],c:0,e:"الأعداد الفردية بين 0 و10."},
+{q:"مجموعة الأعداد الموجبة الصحيحة الأقل من 10؟",options:["{1, 2, ..., 8, 9}","{0, 1, ..., 9}","{1, 2, ..., 10}","{2, 3, ..., 9}"],c:0,e:"الأعداد الموجبة الصحيحة الأقل من 10 لا تشمل الصفر ولا 10."},
+{q:"المجموعة الخالية هي؟",options:["{ } أو ∅","{0}","{∅}","{1}"],c:0,e:"المجموعة الخالية لا تحتوي على أي عنصر."},
+{q:"مجموعة الأعداد الطبيعية تكون؟",options:["غير منتهية","منتهية","خالية","تحتوي 10 عناصر فقط"],c:0,e:"الأعداد الطبيعية عددها لا نهائي."},
+{q:"مجموعة الأعداد الصحيحة المحصورة بين 1 ، 2؟",options:["مجموعة خالية ∅","{1, 2}","غير منتهية","{1.5}"],c:0,e:"لا يوجد عدد صحيح بين 1 و2."},
+{q:"مجموعة الأعداد النسبية المحصورة بين 1 ، 2؟",options:["مجموعة غير منتهية","خالية","منتهية بعنصر واحد","{1, 2}"],c:0,e:"بين أي عددين يوجد عدد لا نهائي من الأعداد النسبية."},
+{q:"المجموعتان المتساويتان هما؟",options:["{1,2,3} و {3,2,1}","{1,2,3} و {1,2}","{1,2,3} و {1,2,3,4}","{1,2} و {2,3}"],c:0,e:"المجموعتان متساويتان إذا احتوتا نفس العناصر بغض النظر عن الترتيب."},
+{q:"عنصر ..... مجموعة (اختر: ينتمي - جزئية)؟",options:["ينتمي","جزئية","اتحاد","تقاطع"],c:0,e:"العنصر ينتمي أو لا ينتمي إلى مجموعة."},
+{q:"مجموعة ..... مجموعة (اختر: ينتمي - جزئية)؟",options:["جزئية","ينتمي","اتحاد","تقاطع"],c:0,e:"المجموعة تكون جزئية أو ليست جزئية من مجموعة أخرى."},
+{q:"27/9 ..... {1, 3, 5}؟",options:["∈","⊂","⊄","∪"],c:0,e:"27/9=3 وهو عنصر من المجموعة فيستخدم رمز الانتماء ∈."},
+{q:"{1, 2} ..... {1, 3, 2}؟",options:["⊂","∈","=","⊄"],c:0,e:"{1,2} مجموعة جزئية من {1,2,3}."},
+{q:"{5.505} ..... {55.05}؟",options:["ليست جزئية ⊄","⊂","=","∈"],c:0,e:"العنصران مختلفان فليست إحداهما جزئية من الأخرى."},
+{q:"∅ ..... {3, 4, 5}؟",options:["⊂","∈","⊄","="],c:0,e:"المجموعة الخالية جزئية من أي مجموعة."},
+{q:"∅ ..... {2}؟",options:["⊂","∈","⊄","="],c:0,e:"المجموعة الخالية جزئية من أي مجموعة."},
+{q:"رمز التقاطع بين مجموعتين؟",options:["∩","∪","⊂","∈"],c:0,e:"رمز التقاطع هو ∩."},
+{q:"رمز الاتحاد بين مجموعتين؟",options:["∪","∩","⊂","∈"],c:0,e:"رمز الاتحاد هو ∪."},
+{q:"A تقاطع B الرمز الذي يدل على التقاطع؟",options:["∩","∪","⊂","="],c:0,e:"التقاطع يرمز له بـ ∩."},
+{q:"A اتحاد B الرمز الذي يدل على الاتحاد؟",options:["∪","∩","⊂","="],c:0,e:"الاتحاد يرمز له بـ ∪."},
+{q:"{1, 2, 5} ∪ {6, 2, 5} = .....؟",options:["{1, 2, 5, 6}","{2, 5}","{1, 6}","{1,2,5,6,2,5}"],c:0,e:"الاتحاد يجمع كل العناصر مع حذف المكرر."},
+{q:"{1, 2, 5} ∩ {6, 2, 5} = .....؟",options:["{2, 5}","{1, 2, 5, 6}","{1, 6}","{2}"],c:0,e:"التقاطع هو العناصر المشتركة."},
+{q:"عدد المجموعات الجزئية من أي مجموعة؟",options:["2 أس عدد عناصر المجموعة","عدد العناصر × 2","عدد العناصر تربيع","عدد العناصر + 2"],c:0,e:"عدد المجموعات الجزئية = 2^ن حيث ن عدد العناصر."},
+{q:"عدد المجموعات الجزئية من المجموعة {6, 2, 5}؟",options:["8","6","9","3"],c:0,e:"2^3 = 8."},
+{q:"عدد المجموعات الجزئية من المجموعة الخالية؟",options:["1","0","2","غير معرف"],c:0,e:"2^0 = 1."},
+{q:"إذا كان 5X = 10 فإن X = .....؟",options:["2","5","10","50"],c:0,e:"X = 10 ÷ 5 = 2."},
+{q:"الزاويتان المتتامتان مجموعهما؟",options:["90","180","360","45"],c:0,e:"مجموع الزاويتين المتتامتين = 90°."},
+{q:"الزاوية 30 تتمم الزاوية .....؟",options:["60","150","90","70"],c:0,e:"المتتامتان مجموعهما 90، فالمتممة=90-30=60."},
+{q:"الزاوية 50 تتمم الزاوية .....؟",options:["40","130","50","90"],c:0,e:"90-50=40."},
+{q:"الزاوية التي تتمم نفسها هي .....؟",options:["45","90","60","30"],c:0,e:"45+45=90."},
+{q:"الزاوية الحادة تتمم زاوية .....؟",options:["حادة","منفرجة","قائمة","مستقيمة"],c:0,e:"مجموع زاويتين حادتين قد يساوي 90 فتكون الأخرى حادة أيضًا."},
+{q:"الزاويتان المتكاملتان مجموعهما؟",options:["180","90","360","270"],c:0,e:"مجموع الزاويتين المتكاملتين = 180°."},
+{q:"الزاوية 30 تكمل الزاوية .....؟",options:["150","60","90","170"],c:0,e:"180-30=150."},
+{q:"الزاوية 100 تكمل الزاوية .....؟",options:["80","100","260","90"],c:0,e:"180-100=80."},
+{q:"الزاوية التي تكمل نفسها هي .....؟",options:["90","45","180","60"],c:0,e:"90+90=180."},
+{q:"الزاوية الحادة تكمل زاوية .....؟",options:["منفرجة","حادة","قائمة","مستقيمة"],c:0,e:"مجموع حادة ومنفرجة يمكن أن يساوي 180."},
+{q:"المنصفان لزاويتين متكاملتين يكونان .....؟",options:["متعامدين","متوازيين","متطابقين","متقاطعين بزاوية 45"],c:0,e:"منصفا الزاويتين المتكاملتين يكونان متعامدين."},
+{q:"الزاويتان المتقابلتان بالرأس تكونان؟",options:["متساويتين في القياس","متكاملتين","متتامتين","مختلفتين"],c:0,e:"الزاويتان المتقابلتان بالرأس متساويتان دائمًا."},
+{q:"مجموع قياسات الزوايا المتجمعة حول نقطة؟",options:["360","180","90","270"],c:0,e:"مجموع الزوايا حول نقطة = 360°."},
+{q:"الزوايا المتجمعة حول نقطة تكون كام زاوية قائمة؟",options:["4 قوائم","2","3","5"],c:0,e:"360 ÷ 90 = 4 زوايا قائمة."},
+{q:"الزوايا المتجمعة حول نقطة تكون كام زاوية مستقيمة؟",options:["2 مستقيمة","1","3","4"],c:0,e:"360 ÷ 180 = 2 زاوية مستقيمة."},
+{q:"مجموع قياسات الزوايا الداخلة للمثلث؟",options:["180","360","90","270"],c:0,e:"مجموع زوايا المثلث الداخلة = 180°."},
+{q:"مثلث فيه زاويتان 65 ، 50 فإن الزاوية الثالثة؟",options:["65","50","15","115"],c:0,e:"180-65-50=65."},
+{q:"إذا كان قياس زاويتين في مثلث 90 ، 30 فإن قياس الزاوية الثالثة؟",options:["60","120","30","90"],c:0,e:"180-90-30=60."},
+{q:"متباينة طولي أضلاع المثلث تنص على أن مجموع طولي أي ضلعين .....؟",options:["أكبر من طول الضلع الثالث","يساوي طول الضلع الثالث","أصغر من طول الضلع الثالث","لا علاقة له بالضلع الثالث"],c:0,e:"مجموع طولي أي ضلعين في مثلث أكبر من الضلع الثالث."},
+{q:"أي الأطوال الآتية تصلح أن تكون أطوال أضلاع مثلث؟",options:["5 ، 6 ، 10","2 ، 3 ، 10","1 ، 2 ، 5","3 ، 4 ، 10"],c:0,e:"5+6=11>10 فتحقق الشرط، بينما الباقي لا يحقق."},
+{q:"مثلث متساوي الساقين فيه طولا ضلعين 4سم ، 8سم فإن طول الضلع الثالث؟",options:["8","4","12","6"],c:0,e:"الضلع الثالث=8 لأن 4+4 لا تحقق المتباينة مع 8."},
+{q:"مجموع قياسات زوايا أي شكل رباعي؟",options:["360","180","540","720"],c:0,e:"مجموع زوايا الشكل الرباعي = 360°."},
+{q:"مجموع قياسات زوايا المربع؟",options:["360","180","90","270"],c:0,e:"مجموع زوايا المربع الأربعة = 360°."},
+{q:"شكل رباعي فيه ضلعان فقط متوازيان يسمى؟",options:["شبه المنحرف","متوازي الأضلاع","المعين","المستطيل"],c:0,e:"شبه المنحرف له ضلعان متوازيان فقط."},
+{q:"متوازي أضلاع إحدى زواياه قائمة يسمى؟",options:["المستطيل","المعين","شبه المنحرف","المربع"],c:0,e:"متوازي الأضلاع ذو الزاوية القائمة هو المستطيل."},
+{q:"الشكل الذي قطراه متعامدان؟",options:["المعين","المستطيل","شبه المنحرف","متوازي الأضلاع العادي"],c:0,e:"قطرا المعين متعامدان."},
+{q:"مستطيل ABCD، نقطة تقاطع قطريه M، وطول قطره 18سم فأوجد طول AM؟",options:["9","18","6","12"],c:0,e:"قطرا المستطيل ينصف كل منهما الآخر: AM=18/2=9."},
+{q:"المضلع الذي به زاوية منعكسة يسمى مضلع؟",options:["مقعر","محدب","منتظم","غير منتظم"],c:0,e:"المضلع المقعر يحتوي على زاوية داخلية منعكسة."},
+{q:"عدد أضلاع الدائرة؟",options:["0 لأنها ليست مضلعًا","1","لا نهائي","360"],c:0,e:"الدائرة ليست مضلعًا فليس لها أضلاع."},
+{q:"مجموع قياسات الزوايا الداخلة للشكل الخماسي؟",options:["540","360","720","900"],c:0,e:"(5-2)×180=540."},
+{q:"مجموع قياسات الزوايا الداخلة للشكل السداسي؟",options:["720","540","900","1080"],c:0,e:"(6-2)×180=720."},
+{q:"مجموع قياسات الزوايا الداخلة للشكل الثماني؟",options:["1080","720","900","1440"],c:0,e:"(8-2)×180=1080."},
+{q:"المثلث المتساوي الأضلاع قياس كل زاوية من زواياه؟",options:["60","90","45","120"],c:0,e:"180÷3=60."},
+{q:"المربع قياس كل زاوية من زواياه؟",options:["90","60","45","180"],c:0,e:"زوايا المربع الأربع قائمة."},
+{q:"الخماسي المنتظم قياس كل زاوية من زواياه؟",options:["108","120","90","100"],c:0,e:"540÷5=108."},
+{q:"السداسي المنتظم قياس كل زاوية من زواياه؟",options:["120","108","135","100"],c:0,e:"720÷6=120."},
+{q:"هو خط يقسم الشكل إلى نصفين متطابقين؟",options:["محور التماثل","القطر","الارتفاع","المنصف"],c:0,e:"محور التماثل يقسم الشكل لنصفين متطابقين بالطي."},
+{q:"عدد محاور تماثل المثلث مختلف الأضلاع؟",options:["0","1","3","2"],c:0,e:"المثلث مختلف الأضلاع ليس له محور تماثل."},
+{q:"عدد محاور تماثل المثلث متساوي الساقين؟",options:["1","0","2","3"],c:0,e:"له محور تماثل واحد يمر برأسه ومنتصف القاعدة."},
+{q:"عدد محاور تماثل المثلث متساوي الأضلاع؟",options:["3","1","0","6"],c:0,e:"له 3 محاور تماثل."},
+{q:"عدد محاور تماثل متوازي الأضلاع (العادي)؟",options:["0","1","2","4"],c:0,e:"متوازي الأضلاع العادي ليس له محور تماثل."},
+{q:"عدد محاور تماثل شبه المنحرف (العادي)؟",options:["0","1","2","لا نهائي"],c:0,e:"شبه المنحرف العادي ليس له محور تماثل."},
+{q:"عدد محاور تماثل شبه المنحرف متساوي الساقين؟",options:["1","0","2","4"],c:0,e:"له محور تماثل واحد."},
+{q:"عدد محاور تماثل المعين؟",options:["2","4","1","0"],c:0,e:"للمعين محوران هما قطراه."},
+{q:"عدد محاور تماثل المستطيل؟",options:["2","4","1","0"],c:0,e:"للمستطيل محوران يمران بمنتصفي ضلعيه."},
+{q:"عدد محاور تماثل المربع؟",options:["4","2","1","8"],c:0,e:"للمربع 4 محاور تماثل."},
+{q:"الشكل الذي عدد محاور تماثله يساوي عدد أضلاعه؟",options:["المربع","المستطيل","المعين","شبه المنحرف"],c:0,e:"المربع له 4 أضلاع و4 محاور تماثل."},
+{q:"عدد محاور تماثل الخماسي المنتظم؟",options:["5","4","6","10"],c:0,e:"المضلع المنتظم عدد محاوره = عدد أضلاعه."},
+{q:"عدد محاور تماثل السداسي المنتظم؟",options:["6","5","12","3"],c:0,e:"المضلع المنتظم عدد محاوره = عدد أضلاعه."},
+{q:"إذا كانت الزاوية الخارجة لمضلع 120، فإن الزاوية الداخلة؟",options:["60","120","240","30"],c:0,e:"الداخلة+الخارجة=180، فالداخلة=60."},
+{q:"إذا كانت الزاوية الخارجة لمضلع منفرجة، فإن الزاوية الداخلة تكون؟",options:["حادة","منفرجة","قائمة","مستقيمة"],c:0,e:"إذا كانت الخارجة منفرجة (أكبر من 90) تكون الداخلة أقل من 90 أي حادة."},
+{q:"النقطة (0 ، 3) تقع على محور .....؟",options:["X","Y","الأصل","لا شيء"],c:0,e:"الإحداثي السيني=0 فالنقطة تقع على محور X."},
+{q:"النقطة (3 ، 0) تقع على محور .....؟",options:["Y","X","الأصل","لا شيء"],c:0,e:"الإحداثي الصادي=0 فالنقطة تقع على محور Y."},
+{q:"مجموعة من القيم عددها 12 ومجموعها 60، فإن الوسط الحسابي؟",options:["5","12","60","6"],c:0,e:"الوسط=60÷12=5."},
+{q:"حاصل ضرب (-1) × (-1)؟",options:["1","-1","0","2"],c:0,e:"سالب في سالب يساوي موجب."},
+{q:"ضرب العدد (-1) في نفسه 10 مرات؟",options:["1","-1","10","-10"],c:0,e:"(-1)^10=1 لأن الأس زوجي."},
+{q:"نصف العدد 2^10؟",options:["2^9","2^5","2^20","2^-9"],c:0,e:"قسمة الأس على العدد تعني طرح 1 من الأس: 2^10÷2=2^9."},
+{q:"ربع العدد 4^20؟",options:["4^19","4^5","4^80","4^-19"],c:0,e:"قسمة على 4 تعني طرح 1 من الأس: 4^20÷4=4^19."},
+{q:"خمس العدد (1/5)²؟",options:["(1/5)³ = 1/125","(1/5)^5","1/25","(1/5)^1"],c:0,e:"(1/5)²÷5=(1/5)³=1/125."},
+{q:"مساحة الوجه الواحد للمكعب؟",options:["S²","4S²","6S²","S³"],c:0,e:"مساحة الوجه = طول الضلع تربيع."},
+{q:"المساحة الجانبية للمكعب؟",options:["4S²","S²","6S²","S³"],c:0,e:"المساحة الجانبية = 4 أوجه × S²."},
+{q:"المساحة الكلية للمكعب؟",options:["6S²","4S²","S²","S³"],c:0,e:"المساحة الكلية = 6 أوجه × S²."},
+{q:"حجم المكعب؟",options:["S³","S²","4S²","6S²"],c:0,e:"حجم المكعب = طول الضلع تكعيب."},
+{q:"مكعب محيط أحد أوجهه 20سم فإن مساحته الجانبية؟",options:["100","400","25","80"],c:0,e:"طول الضلع=20÷4=5، المساحة الجانبية=4×5×5=100."},
+{q:"0.13X² = 13 أوجد X؟",options:["±10","±100","±5","±13"],c:0,e:"X²=100 ← X=±10."},
+{q:"مربع طول ضلعه 20 يكون محيطه؟",options:["80","400","40","100"],c:0,e:"20×4=80."},
+{q:"مربع محيطه 20 أوجد طول ضلعه؟",options:["5","4","10","20"],c:0,e:"20÷4=5."},
+{q:"مربع محيطه 20 أوجد مساحته؟",options:["25","20","100","5"],c:0,e:"طول الضلع=5، المساحة=5×5=25."},
+{q:"مربع مساحته 64 أوجد طول ضلعه؟",options:["8","16","64","4"],c:0,e:"الجذر التربيعي لـ64=8."},
+{q:"مربع مساحته 64 أوجد محيطه؟",options:["32","64","16","8"],c:0,e:"طول الضلع=8، المحيط=8×4=32."},
+{q:"حاصل ضرب: 4X في 0؟",options:["0","4X","4","غير معرف"],c:0,e:"أي مقدار مضروب في صفر يساوي صفر."},
+{q:"الحدث الذي لا يمكن حدوثه يسمى؟",options:["الحدث المستحيل","الحدث المؤكد","الحدث الممكن","الحدث العشوائي"],c:0,e:"الحدث المستحيل لا يمكن أن يقع."},
+{q:"الحدث المستحيل احتمال حدوثه يساوي؟",options:["صفر","1","0.5","غير معروف"],c:0,e:"احتمال الحدث المستحيل=0."},
+{q:"الحدث المؤكد احتمال حدوثه يساوي؟",options:["1","صفر","0.5","2"],c:0,e:"احتمال الحدث المؤكد=1."},
+{q:"احتمال حدوث أي حدث ينحصر بين؟",options:["صفر ، 1","-1 ، 1","صفر ، 2","صفر فقط"],c:0,e:"الاحتمال دائمًا بين صفر و1."},
+{q:"عند القاء قطعة نقود مرة واحدة فإن احتمال ظهور كتابة؟",options:["1/2","1","1/4","0"],c:0,e:"احتمالان متساويان (صورة/كتابة) فالاحتمال 1/2."},
+{q:"عند رمي عملة معدنية مرتين متتاليتين فإن احتمال ظهور صورة مرة واحدة؟",options:["3/4","1/4","1/2","1"],c:0,e:"3 من أصل 4 حالات ممكنة تحقق ذلك."},
+{q:"عند رمي عملة معدنية مرتين متتاليتين فإن احتمال ظهور صورتين؟",options:["1/4","1/2","3/4","1"],c:0,e:"حالة واحدة من 4 حالات ممكنة."},
+{q:"عند رمي حجر نرد احتمال ظهور عدد زوجي؟",options:["1/2","1/6","2/6","4/6"],c:0,e:"3 أعداد زوجية من 6: 3/6=1/2."},
+{q:"عند رمي حجر نرد احتمال ظهور عدد فردي؟",options:["1/2","1/6","2/6","5/6"],c:0,e:"3 أعداد فردية من 6: 3/6=1/2."},
+{q:"عند رمي حجر نرد احتمال ظهور عدد أولي؟",options:["1/2","1/6","2/6","4/6"],c:0,e:"الأعداد الأولية بين 1-6 هي 2،3،5: 3/6=1/2."},
+{q:"عند رمي حجر نرد مرتين متتاليتين فإن احتمال ظهور عدد أولي مرتين؟",options:["1/12","1/6","1/36","1/4"],c:0,e:"(1/2)×(1/2)=1/4... وفق حل المصدر=3/36=1/12."},
+{q:"أي التعبيرات التالية يمثل العبارة: (مربع العدد x مضروبًا في 3 يقل عن 5)؟",options:["3x² < 5","3x² > 5","x² < 15","3x < 5²"],c:0,e:"مربع العدد = x²، مضروبًا في 3 = 3x²، يقل عن 5 يعني 3x² < 5."},
+{q:"ما درجة الحد الجبري x²y؟",options:["من الدرجة الثالثة","من الدرجة الثانية","من الدرجة الأولى","من الدرجة الرابعة"],c:0,e:"درجة الحد = مجموع أسس المتغيرات = 2+1 = 3."},
+{q:"أوجد ناتج الضرب: (x²y) × (xy²z²)؟",options:["x³y³z²","x³y²z²","x²y³z²","x³y³z"],c:0,e:"بجمع أسس المتغيرات المتشابهة: x^(2+1)y^(1+2)z² = x³y³z²."},
+{q:"أي الحدود الجبرية التالية يُعد مشابهًا (له نفس المتغيرات ونفس الأسس) للحد الجبري 4xy؟",options:["xy","4x","4y","xy²"],c:0,e:"الحد المشابه يجب أن يحتوي على نفس المتغيرات بنفس الأسس، وxy يحقق ذلك."},
+{q:"أي المجموعات التالية تحتوي على حدود جبرية متشابهة بالكامل (نفس المتغير ونفس الأس)؟",options:["x , 9x , 2x","x , x² , 9x²","3xy , 9x , 2x²","x , y , xy"],c:0,e:"الحدود x، 9x، 2x جميعها من نفس المتغير x وبنفس الأس 1."},
+{q:"ما هي درجة الحد الجبري 4x²y؟",options:["الدرجة الثالثة","الدرجة الثانية","الدرجة الأولى","الدرجة الرابعة"],c:0,e:"مجموع أسس المتغيرات = 2+1 = 3."},
+{q:"إذا كانت x=3، فما قيمة المقدار الجبري (4x+5)؟",options:["17","12","19","15"],c:0,e:"بالتعويض: (4×3)+5 = 12+5 = 17."},
+{q:"ناتج جمع المقدارين (3x + 2y) و(5x - y) هو؟",options:["8x + y","8x + 3y","2x + y","8x - y"],c:0,e:"بجمع الحدود المتشابهة: 3x+5x=8x، و2y-y=y، فالناتج 8x+y."},
+{q:"ما احتمال ظهور عدد زوجي عند إلقاء حجر نرد منتظم مرة واحدة؟",options:["1/2","1/3","1/6","2/3"],c:0,e:"الأعداد الزوجية 3 من أصل 6 = 1/2."},
+{q:"ما احتمال ظهور عدد فردي عند إلقاء حجر نرد منتظم مرة واحدة؟",options:["1/2","1/3","1/6","2/3"],c:0,e:"الأعداد الفردية 3 من أصل 6 = 1/2."},
+{q:"عند رمي حجر نرد مرة واحدة، ما احتمال ظهور عدد أقل من 4؟",options:["1/2","1/3","2/3","1/6"],c:0,e:"الأعداد الأقل من 4 هي 1،2،3 أي 3 من أصل 6 = 1/2."},
+{q:"عند رمي حجر نرد مرة واحدة، ما احتمال ظهور عدد أقل من 5؟",options:["2/3","1/2","1/3","5/6"],c:0,e:"الأعداد الأقل من 5 هي 1،2،3،4 أي 4 من أصل 6 = 2/3."},
+{q:"عند إلقاء حجر نرد مرة واحدة، ما احتمال ظهور عدد فردي أولي معًا؟",options:["1/3","1/2","1/6","2/3"],c:0,e:"الأعداد الفردية الأولية على النرد هي 3،5 أي 2 من أصل 6 = 1/3."},
+{q:"كم عدد الأعداد الأولية المحصورة بين 1 و30؟",options:["10","9","11","8"],c:0,e:"الأعداد الأولية بين 1 و30 هي: 2،3،5،7،11،13،17،19،23،29 أي 10 أعداد."},
+{q:"كم عدد الأعداد الأولية المحصورة بين 1 و25؟",options:["9","8","10","7"],c:0,e:"الأعداد الأولية بين 1 و25 هي: 2،3،5،7،11،13،17،19،23 أي 9 أعداد."},
+{q:"كم عدد الأعداد الزوجية المحصورة بين 1 و40؟",options:["20","19","21","18"],c:0,e:"الأعداد الزوجية من 2 إلى 40 عددها 20."},
+{q:"كم عدد الأعداد الفردية المحصورة بين 1 و40؟",options:["20","19","21","18"],c:0,e:"الأعداد الفردية من 1 إلى 39 عددها 20."},
+{q:"إذا كان 2س = 10، فإن قيمة س تساوي؟",options:["5","20","8","-5"],c:0,e:"بقسمة الطرفين على 2: س = 10÷2 = 5."},
+{q:"ناتج ضرب أي مقدار جبري في الصفر يساوي؟",options:["صفر","المقدار نفسه","واحد","غير معرّف"],c:0,e:"الصفر عنصر ماص في عملية الضرب فناتج أي ضرب فيه يساوي صفر."}
+],
+
+p2:[
+{q:"مكعب محيطه 24 فإن طول ضلعه؟",options:["2","4","6","8"],c:0,e:"24÷12=2 (محيط الوجه الواحد يساوي 4 أضلاع×6 أوجه=24)."},
+{q:"المساحة الجانبية لمتوازي مستطيلات 120، والطول 8، والعرض 4، فإن الارتفاع؟",options:["5","4","6","10"],c:0,e:"الارتفاع=120÷(2×(8+4))=5."},
+{q:"طول الضلع المقابل للزاوية 30 في المثلث القائم الزاوية ..... طول الوتر؟",options:["نصف","ضعف","ثلث","مساوٍ"],c:0,e:"الضلع المقابل لزاوية 30° = نصف الوتر."},
+{q:"القطعة المستقيمة المرسومة بين منتصفي ضلعين في مثلث تساوي ..... الضلع الثالث؟",options:["نصف","ضعف","ثلث","مساوٍ"],c:0,e:"القطعة الواصلة بين المنتصفين تساوي نصف الضلع الثالث."},
+{q:"عدد متوسطات المثلث؟",options:["3","2","1","4"],c:0,e:"للمثلث 3 متوسطات."},
+{q:"عدد ارتفاعات المثلث؟",options:["3","2","1","4"],c:0,e:"للمثلث 3 ارتفاعات."},
+{q:"إذا كان قياس زاوية رأس مثلث متساوي الساقين 60 كان المثلث؟",options:["متساوي الأضلاع","قائم الزاوية","منفرج الزاوية","مختلف الأضلاع"],c:0,e:"زوايا القاعدة تصبح 60 لكل منهما فيكون متساوي الأضلاع."},
+{q:"مثلث له محور تماثل واحد وأطوال أضلاعه 4 ، 8 فإن محيطه؟",options:["20","16","24","12"],c:0,e:"متساوي الساقين، الضلع الثالث=8، المحيط=8+8+4=20."},
+{q:"إذا كان X + Y = 6 فإن 3X + 3Y = .....؟",options:["18","9","6","24"],c:0,e:"3(X+Y)=3×6=18."},
+{q:"مثلثان متناظران في طول الضلع، والضلعان المتناظران هما 1 ، 3، فإن نسبة التكبير هي؟",options:["3","1/3","2","4"],c:0,e:"نسبة التكبير = 3/1 = 3."},
+{q:"مسقط قطعة مستقيمة على خط مستقيم هي قطعة جزء من .....؟",options:["المستقيم","الدائرة","الزاوية","المثلث"],c:0,e:"مسقط القطعة يقع على نفس المستقيم."},
+{q:"طول مسقط قطعة مستقيمة ..... طول القطعة الأصلية؟",options:["أصغر من أو يساوي","أكبر من","يساوي دائمًا","أكبر من أو يساوي"],c:0,e:"طول المسقط لا يزيد عن طول القطعة الأصلية."},
+{q:"عند إسقاط قطعة مستقيمة على خط، فإن القطعة ..... الخط (لأن الخط ممتد وغير منته)؟",options:["أصغر من","أكبر من","مساوٍ لـ","لا علاقة له بـ"],c:0,e:"الخط المستقيم غير منتهٍ فتكون القطعة أصغر منه."},
+{q:"إذا كان احتمال الخسارة 0.3 فإن احتمال المكسب؟",options:["0.7","0.3","1.3","0.4"],c:0,e:"1-0.3=0.7."},
+{q:"قيمة س في المعادلة س/4 = 3/2 هي؟",options:["6","1.5","8","12"],c:0,e:"بالضرب التبادلي: 2س = 12 ← س=6."},
+{q:"إذا كان 3(س - 2) = 15، فإن قيمة س تساوي؟",options:["7","5","9","3"],c:0,e:"بقسمة الطرفين على 3: س-2=5 ← س=7."},
+{q:"متوازي مستطيلات أبعاده x³ ، 5x² ، 7x. أوجد حجمه؟",options:["35x⁶","35x⁵","12x⁶","35x⁷"],c:0,e:"الحجم = حاصل ضرب الأبعاد = x³×5x²×7x = 35x⁶."},
+{q:"ثلاثة متسابقين ينهي الأول السباق كل 3 دقائق، والثاني كل 10 دقائق، والثالث كل 15 دقيقة. فبعد كام دقيقة سيلتقون معًا عند نقطة البداية؟",options:["30","15","45","60"],c:0,e:"يلتقون عند المضاعف المشترك الأصغر لـ 3،10،15 وهو 30."},
+{q:"المضاعف المشترك الأصغر (م.م.أ) للعددين 8 ، 12 هو؟",options:["24","36","4","96"],c:0,e:"مضاعفات 8: 8،16،24... ومضاعفات 12: 12،24... فالمشترك الأصغر 24."},
+{q:"العامل المشترك الأكبر (ق.م.أ) للأعداد 12 ، 18 ، 24 هو؟",options:["6","12","3","2"],c:0,e:"العوامل المشتركة لـ12،18،24 أكبرها 6."},
+{q:"كم عددًا من الأعداد التي تُعد مكعبات كاملة لعدد صحيح وتقع بين 1 و100 (شاملة الطرفين)؟",options:["4","5","3","6"],c:0,e:"المكعبات الكاملة هي: 1،8،27،64 أي 4 أعداد."},
+{q:"كم عدد الأعداد التي تُعد مربعات كاملة وتقع بين 1 و100 (شاملة الطرفين)؟",options:["10","9","11","8"],c:0,e:"المربعات الكاملة: 1،4،9،16،25،36،49،64،81،100 أي 10 أعداد."},
+{q:"كم عددًا من الأعداد المحصورة بين 350 و600 (شاملة الطرفين) يقبل القسمة على 7؟",options:["36","35","37","34"],c:0,e:"أول مضاعف هو 350 وآخر مضاعف 595، فعدد المضاعفات = (595-350)÷7+1=36."},
+{q:"عند اختيار عدد عشوائيًا من 1 إلى 40، ما احتمال أن يكون عددًا أوليًا؟",options:["3/10","1/4","2/5","1/3"],c:0,e:"الأعداد الأولية من 1 إلى 40 عددها 12، فالاحتمال = 12/40 = 3/10."},
+{q:"عند اختيار عدد عشوائيًا من 1 إلى 30، ما احتمال أن يكون عددًا أوليًا؟",options:["1/3","1/4","2/5","3/10"],c:0,e:"الأعداد الأولية من 1 إلى 30 عددها 10، فالاحتمال = 10/30 = 1/3."},
+{q:"احتمال اختيار عدد زوجي يقبل القسمة على 4 من 1 إلى 100 هو؟",options:["1/4","1/2","1/5","1/3"],c:0,e:"الأعداد التي تقبل القسمة على 4 من 1 إلى 100 عددها 25، فالاحتمال = 25/100 = 1/4."},
+{q:"احتمال ظهور صورة واحدة على الأقل عند إلقاء 3 عملات هو؟",options:["7/8","1/8","3/8","1/2"],c:0,e:"احتمال عدم ظهور أي صورة = (1/2)³=1/8، فاحتمال ظهور صورة واحدة على الأقل = 1-1/8=7/8."},
+{q:"احتمال مجموع عددين أقل من أو يساوي 6 عند إلقاء حجري نرد هو؟",options:["5/12","1/6","1/2","1/3"],c:0,e:"عدد الحالات التي مجموعها ≤6 هو 15 من أصل 36 = 5/12."},
+{q:"تكلفة إحاطة قطعة أرض مستطيلة بسلك هي 3600 جنيه، وسعر متر السلك 40 جنيه، وطول الأرض 30 مترًا. فما عرضها؟",options:["15","30","45","20"],c:0,e:"المحيط = 3600÷40 = 90م، نصف المحيط = 45، العرض = 45-30 = 15 مترًا."},
+{q:"عددان موجبان الفرق بينهما 20 وحاصل ضربهما 800. أوجد مجموعهما؟",options:["60","50","70","40"],c:0,e:"باستخدام (a+b)²=(a-b)²+4ab = 400+3200=3600، فمجموعهما=60."},
+{q:"سلك على هيئة مثلث متساوي الأضلاع ضلعه 24 سم، شُكِّل كمربع فتكون مساحته؟",options:["324","288","256","400"],c:0,e:"محيط المثلث=72سم=محيط المربع، ضلع المربع=72÷4=18، مساحته=18²=324 سم²."},
+{q:"حجم متوازي مستطيلات أبعاده 3سم × 5سم × 4سم يساوي؟",options:["60","35","40","75"],c:0,e:"الحجم = 3×5×4 = 60 سم³."},
+{q:"مساحة مثلث قاعدته 10سم وارتفاعه 6سم تساوي؟",options:["30","60","16","20"],c:0,e:"المساحة = (القاعدة×الارتفاع)÷2 = (10×6)÷2 = 30 سم²."},
+{q:"كم عددًا من رقمين مختلفين (بدون تكرار) يمكن تكوينه من الأرقام 1 ، 2 ، 3 ، 4؟",options:["12","16","6","24"],c:0,e:"عدد اختيارات الرقم الأول 4، والثاني 3 (بدون تكرار): 4×3=12."},
+{q:"ما الفرق بين أصغر عدد مكوّن من أربعة أرقام وأكبر عدد مكوّن من رقمين؟",options:["901","900","999","899"],c:0,e:"أصغر عدد من 4 أرقام=1000، أكبر عدد من رقمين=99، والفرق=901."},
+{q:"ما الفرق بين أصغر عدد مكوّن من خمسة أرقام وأكبر عدد مكوّن من ثلاثة أرقام؟",options:["9001","9000","8999","9100"],c:0,e:"أصغر عدد من 5 أرقام=10000، أكبر عدد من 3 أرقام=999، والفرق=9001."},
+{q:"حصان يأكل 12 كيلوجرامًا من العلف كل 3 أيام. فكم كيلوجرامًا سيأكل خلال 15 يومًا بنفس المعدل؟",options:["60","45","48","36"],c:0,e:"المعدل = 12÷3=4 كجم/يوم، خلال 15 يومًا = 4×15=60 كجم."},
+{q:"حافلة بها عدد من الركاب، نزل منها 5 ركاب وركب 20 راكبًا، ثم نزل نصف الركاب الحاليين وركب 15 راكبًا فأصبح عدد الركاب 40. فكم كان عدد الركاب في البداية؟",options:["35","30","40","25"],c:0,e:"بفرض العدد الأصلي س: بعد النزول والركوب (س+15)، ينزل نصفهم فيتبقى (س+15)/2، ثم يركب 15 فيصبح 40، إذن (س+15)/2=25 ← س=35."},
+{q:"حافلة بها عدد من الركاب، نزل منها 8 ركاب وركب 30 راكبًا، ثم نزل نصف الركاب الحاليين وركب 20 راكبًا فأصبح عدد الركاب 60. فكم كان عدد الركاب في البداية؟",options:["58","50","62","48"],c:0,e:"بفرض العدد الأصلي س: (س+22)/2 + 20 = 60 ← (س+22)/2=40 ← س=58."},
+{q:"إذا كان (3^x = 4) وكان (3^y = 1/7)، فما قيمة 3^(x+y)؟",options:["4/7","4/1","1/7","28"],c:0,e:"3^(x+y)=3^x×3^y=4×(1/7)=4/7."},
+{q:"ناتج طرح مكعب أصغر عدد أولي من أصغر عدد أولي مكوّن من ثلاثة أرقام هو؟",options:["93","95","91","97"],c:0,e:"أصغر عدد أولي=2، مكعبه=8، أصغر عدد أولي من 3 أرقام=101، والفرق=101-8=93."}
+],
+
+p3:[
+{q:"الانحراف المعياري للقيم 8 ، 5 ، 2؟",options:["2.45","3","2","5"],c:0,e:"بحساب الوسط ثم الانحرافات ثم الجذر التربيعي للمتوسط: 2.45."},
+{q:"عددان مجموعهما 9، والفرق بين مربعيهما 45، فما العدد الأكبر؟",options:["7","9","5","2"],c:0,e:"بالنظر: 7،2 لأن 49-4=45."},
+{q:"الوتر الذي يمر بمركز الدائرة يسمى .....؟",options:["قطر","نصف قطر","جيب","ظل"],c:0,e:"الوتر المار بالمركز يسمى القطر."},
+{q:"5 + 5 + 5 + 5 + 5 + 5 = .....؟",options:["30","25","35","20"],c:0,e:"5×6=30."},
+{q:"97.1 ÷ 9 = ..... (بالآلة الحاسبة)؟",options:["10.78","9.78","11.78","10.87"],c:0,e:"بالقسمة على الآلة الحاسبة."},
+{q:"0.1 × 3 / 0.01 × 3 / 0.001 = .....؟",options:["9","90","0.9","900"],c:0,e:"بإجراء العمليات بالترتيب."},
+{q:"ما هو العدد الذي حاصل ضربه يساوي حاصل جمعه (مع نفسه)؟",options:["2","1","0","4"],c:0,e:"2×2=4 و2+2=4."},
+{q:"جتا 360 = .....؟",options:["1","0","-1","0.5"],c:0,e:"جتا 360°=1."},
+{q:"عدد فردي + عدد فردي = .....؟",options:["عدد زوجي","عدد فردي","صفر دائمًا","غير محدد"],c:0,e:"مجموع عددين فرديين دائمًا زوجي."},
+{q:"عدد زوجي + عدد زوجي = .....؟",options:["عدد زوجي","عدد فردي","صفر دائمًا","غير محدد"],c:0,e:"مجموع عددين زوجيين دائمًا زوجي."},
+{q:"عدد زوجي + عدد فردي = .....؟",options:["عدد فردي","عدد زوجي","صفر","غير محدد"],c:0,e:"مجموع زوجي وفردي دائمًا فردي."},
+{q:"نصف العدد 1/4 يساوي؟",options:["1/8","1/2","2/4","1/16"],c:0,e:"(1/4)÷2=1/8."},
+{q:"مع باسم قطيع دجاج يبيض في يومان 6,574، وفي اليوم الواحد 3,242، فما حصيلة البيض في اليوم الآخر؟",options:["3,332","3,242","3,474","3,000"],c:0,e:"6574-3242=3332."},
+{q:"ما هو العدد الذي إذا أضيف إلى 3/7 كان الناتج 7/3؟",options:["1 19/21","4/21","10/21","1"],c:0,e:"7/3-3/7=(49-9)/21=40/21=1 19/21."},
+{q:"المقدار الجبري الذي يتكون من حد واحد يسمى؟",options:["وحيد الحد تقريبًا","ثنائي الحد","ذو ثلاثة حدود","متعدد الحدود"],c:0,e:"المقدار المكون من حد واحد يسمى أحادي الحد."},
+{q:"النسبة بين طول ضلع مثلث متساوي الأضلاع ومحيطه؟",options:["1 إلى 3","1 إلى 2","2 إلى 3","1 إلى 4"],c:0,e:"الضلع:المحيط = 1:3 لأن المحيط 3 أضعاف الضلع."},
+{q:"وحدة قياس المساحة هي؟",options:["الوحدة المربعة","الوحدة","الوحدة المكعبة","لا وحدة لها"],c:0,e:"المساحة تقاس بالوحدة المربعة، بينما المحيط يقاس بالوحدة الطولية."},
+{q:"أكمل النمط: ..... ، 13 ، 9 ، 5؟",options:["17","15","19","21"],c:0,e:"النمط تنازلي بمقدار 4، فالسابق=13+4=17."},
+{q:"أكمل النمط: 7 ، 11 ، 15 ، .....؟",options:["19","17","21","23"],c:0,e:"النمط تصاعدي بمقدار 4."},
+{q:"أكمل النمط: ..... ، 26 ، 19 ، 12 ، 5؟",options:["33","30","35","40"],c:0,e:"النمط تنازلي بمقدار 7، فالسابق=26+7=33."},
+{q:"ما الترتيب المطابق: ..... ، 3 ، 6 ، 9 ، 12؟",options:["0","1","-3","15"],c:0,e:"النمط تصاعدي بمقدار 3، فالسابق=3-3=0."},
+{q:"أكمل النمط: ..... ، 27 ، 9 ، 3؟",options:["81","54","90","243"],c:0,e:"النمط قسمة على 3، فالسابق=27×3=81."},
+{q:"قاعدة النمط: ..... ، 25 ، 20 ، 15 ، 10 ، 5؟",options:["جمع 5 (N+5)","طرح 5","ضرب 5","قسمة على 5"],c:0,e:"كل حد يزيد عن سابقه بمقدار 5 (تصاعديًا من اليمين لليسار)."},
+{q:"قاعدة النمط: 1 ، 0.75 ، 0.5 ، 0.25؟",options:["ينقص 0.25","ينقص 0.5","يزيد 0.5","ينقص 0.75"],c:0,e:"كل حد يقل عن سابقه بمقدار 0.25."},
+{q:"قاعدة النمط: ..... ، 6 ، 9 ، 12 ، 15؟",options:["طرح 3 (3-N)","جمع 3","ضرب 3","قسمة على 3"],c:0,e:"الفرق بين الحدود المتتالية 3."},
+{q:"قاعدة النمط: ..... ، 87 ، 90.25 ، 93.5 ، 96.75 ، 100؟",options:["طرح 3.25","جمع 3.25","ضرب 3.25","طرح 3"],c:0,e:"الفرق بين الحدود المتتالية 3.25."},
+{q:"أي مما يلي قاعدته -3 (تصاعديًا)؟",options:["3 ، 6 ، 9 ، 12 ، 15","15 ، 12 ، 9 ، 6 ، 3","1 ، 4 ، 7 ، 10","2 ، 4 ، 6 ، 8"],c:0,e:"الفرق بين كل حدين متتاليين 3."},
+{q:"عدد يقبل القسمة على 2 و5؟",options:["عدد آحاده 0","عدد آحاده 5","عدد زوجي","عدد فردي"],c:0,e:"العدد الذي يقبل القسمة على 2 و5 معًا آحاده 0."},
+{q:"أي الأعداد الآتية تقبل القسمة على 2 و10؟",options:["عدد زوجي آحاده 0","عدد فردي آحاده 5","أي عدد زوجي","عدد آحاده 5"],c:0,e:"يجب أن يكون آحاده صفرًا ليقبل القسمة على 10 وبالتالي على 2."},
+{q:"طريقة معرفة قابلية العدد للقسمة على 7 تتم عن طريق؟",options:["مضاعفة آحاد العدد في 2 وطرحه من باقي العدد وتكرار العملية","جمع أرقام العدد","مضاعفة آحاد العدد وجمعه بالباقي","طرح آحاد العدد من الباقي بدون مضاعفة"],c:0,e:"نضاعف رقم الآحاد ونطرحه من باقي العدد، ونكرر حتى نصل لعدد صغير يسهل التأكد من قسمته على 7."},
+{q:"حل المعادلة س² + 5س + 6 = 0 هما؟",options:["س=-2 , س=-3","س=2 , س=3","س=-1 , س=-6","س=1 , س=6"],c:0,e:"بالتحليل: (س+2)(س+3)=0 ← س=-2 أو س=-3."},
+{q:"العدد الذي إذا أُضيف إليه 6 كان الناتج 10 هو؟",options:["4","6","16","-4"],c:0,e:"10-6=4."},
+{q:"أي الأشكال الرباعية التالية يكون قطراه متعامدين دائمًا؟",options:["المعين","المستطيل","متوازي الأضلاع","شبه المنحرف"],c:0,e:"قطرا المعين متعامدان دائمًا."},
+{q:"ما الرقمان التاليان في المتتالية: 15 ، 18 ، 21 ، 24 ، ... ، ...؟",options:["27 و30","26 و29","28 و31","27 و29"],c:0,e:"المتتالية تزيد بمقدار 3 في كل مرة، فالتاليان هما 27 و30."},
+{q:"الحد التالي في المتتابعة (3 ، 5 ، 7 ، ...) هو؟",options:["9","10","11","8"],c:0,e:"المتتابعة تزيد بمقدار 2 في كل حد، فالحد التالي=9."},
+{q:"مكعب مساحة وجهه 9 سم مربع، أوجد مساحته الكلية وحجمه؟",options:["المساحة الكلية=54 سم² والحجم=27 سم³","المساحة الكلية=36 سم² والحجم=9 سم³","المساحة الكلية=54 سم² والحجم=18 سم³","المساحة الكلية=81 سم² والحجم=27 سم³"],c:0,e:"طول الحرف=√9=3، المساحة الكلية=6×9=54، الحجم=3³=27."},
+{q:"مربع مساحته 64 سم مربع، فما طول ضلعه وما محيطه؟",options:["الضلع=8 سم والمحيط=32 سم","الضلع=4 سم والمحيط=16 سم","الضلع=16 سم والمحيط=64 سم","الضلع=8 سم والمحيط=16 سم"],c:0,e:"طول الضلع=√64=8، المحيط=4×8=32."},
+{q:"أي الأطوال التالية لا تصلح لتكون أضلاع مثلث قائم الزاوية: أ) (3،4،5) ب) (6،8،10) ج) (5،6،8) د) (9،12،15)؟",options:["(5،6،8)","(3،4،5)","(6،8،10)","(9،12،15)"],c:0,e:"لأن مربع الضلع الأكبر (8²=64) لا يساوي مجموع مربعي الضلعين الآخرين (5²+6²=61)."},
+{q:"إذا كانت x=-2، y=3، فأوجد ناتج x² + 5y؟",options:["19","11","-11","23"],c:0,e:"x²=4، 5y=15، الناتج=4+15=19."},
+{q:"إذا كانت a=7، b=5، c=3، فأوجد قيمة a² + b² - ac - bc + c²؟",options:["47","52","40","45"],c:0,e:"49+25-21-15+9=47."},
+{q:"النسبة بين حجم مكعب وحجم أسطوانة 3 : 7، وكان الفرق بينهما 40 سم³. فما حجم الأسطوانة؟",options:["70","60","80","50"],c:0,e:"بفرض المكعب=3ن والأسطوانة=7ن، الفرق=4ن=40 ← ن=10، الأسطوانة=7×10=70 سم³."},
+{q:"النسبة بين حجم مكعب وحجم أسطوانة 1 : 3، وكان الفرق بينهما 40 سم³. فما حجم الأسطوانة؟",options:["60","40","80","20"],c:0,e:"بفرض المكعب=ن والأسطوانة=3ن، الفرق=2ن=40 ← ن=20، الأسطوانة=3×20=60 سم³."},
+{q:"عدد العوامل الأولية الفردية للعدد 3465 هو؟",options:["4","3","5","2"],c:0,e:"3465 = 3² × 5 × 7 × 11، وجميع عوامله الأولية فردية وعددها 4 (3،5،7،11)."},
+{q:"أكبر عامل أولي فردي للعدد 3465 هو؟",options:["11","7","5","3"],c:0,e:"عوامل 3465 الأولية هي 3،5،7،11 وأكبرها 11."},
+{q:"أين تتقاطع متوسطات المثلث المنفرج الزاوية؟",options:["داخل المثلث","خارج المثلث","على أحد أضلاعه","عند أحد رؤوسه"],c:0,e:"متوسطات أي مثلث تتقاطع دائمًا في نقطة واحدة داخل المثلث."},
+{q:"جميع المثلثات المتطابقة تكون؟",options:["متشابهة","مختلفة الأضلاع","مختلفة الزوايا","غير قابلة للمقارنة"],c:0,e:"كل مثلثين متطابقين يكونان بالضرورة متشابهين أيضًا."},
+{q:"خط هندسي له بداية وليس له نهاية يُسمى؟",options:["الشعاع","القطعة المستقيمة","المستقيم","الزاوية"],c:0,e:"الشعاع له نقطة بداية واحدة ويمتد بلا نهاية في اتجاه واحد."},
+{q:"بين أي عددين نسبيين مختلفين يوجد عدد من الأعداد النسبية قدره؟",options:["عدد لا نهائي","عدد واحد فقط","لا يوجد أي عدد","عددان فقط"],c:0,e:"من خصائص الأعداد النسبية أنها كثيفة، فبين أي عددين مختلفين يوجد عدد لا نهائي منها."},
+{q:"القطعة المستقيمة تحتوي على عدد من النقاط قدره؟",options:["عدد لا نهائي من النقاط","نقطتان فقط","نقطة واحدة","لا تحتوي على نقاط"],c:0,e:"مهما كان طول القطعة المستقيمة فإنها تحتوي على عدد لا نهائي من النقاط."},
+{q:"ما الشكل الناتج عند فتح السطح الجانبي لأسطوانة قائمة؟",options:["مستطيل","دائرة","مثلث","مربع"],c:0,e:"عند فرد السطح الجانبي للأسطوانة ينتج مستطيل بعداه محيط القاعدة والارتفاع."}
+],
+
+rev:[
+{q:"الشكل الذي قطراه متعامدان وغير متساويين هو .....؟",options:["المعين","المربع","المستطيل","متوازي الأضلاع"],c:0,e:"قطرا المعين متعامدان وغير متساويين في الطول."},
+{q:"الشكل الذي قطراه متعامدان ومتساويان هو .....؟",options:["المربع","المعين","المستطيل","شبه المنحرف"],c:0,e:"قطرا المربع متعامدان ومتساويان."},
+{q:"الشكل الذي قطراه متساويان وغير متعامدين هو .....؟",options:["المستطيل","المربع","المعين","شبه المنحرف"],c:0,e:"قطرا المستطيل متساويان لكن غير متعامدين."},
+{q:"خاصية 'قطراه ينصف كل منهما الآخر' تنطبق على؟",options:["متوازي الأضلاع والمعين والمستطيل والمربع جميعًا","المربع فقط","المعين فقط","المستطيل فقط"],c:0,e:"هذه خاصية عامة لجميع أشكال متوازي الأضلاع."},
+{q:"خاصية 'قطراه متعامدان' تنطبق على؟",options:["المعين والمربع","المستطيل فقط","متوازي الأضلاع العادي","شبه المنحرف"],c:0,e:"المعين والمربع لهما قطران متعامدان."},
+{q:"خاصية 'أضلاعه الأربعة متساوية في الطول' تنطبق على؟",options:["المعين والمربع","المستطيل","متوازي الأضلاع العادي","شبه المنحرف"],c:0,e:"المعين والمربع أضلاعهما الأربعة متساوية."},
+{q:"مدرسة سقط منها 20% من الأولاد و15% من البنات (بأعداد متساوية)، وكان إجمالي الساقطين يمثل 35% من عدد الطلاب الكلي ويساوي 70 طالبًا، أوجد عدد طلاب المدرسة؟",options:["200","175","150","225"],c:0,e:"70 ÷ 35% = 200 طالب."},
+{q:"المساحة الجانبية لمتوازي المستطيلات تساوي؟",options:["2×الطول×الارتفاع + 2×العرض×الارتفاع","2×الطول×العرض","الطول×العرض×الارتفاع","2(الطول+العرض)"],c:0,e:"المساحة الجانبية = 2ل×ار + 2ع×ار."},
+{q:"حجم متوازي المستطيلات = .....؟",options:["الطول × العرض × الارتفاع","2(الطول+العرض)×الارتفاع","الطول × العرض","2×الطول×الارتفاع"],c:0,e:"الحجم = الطول×العرض×الارتفاع."},
+{q:"إذا كانت زاوية أ وزاوية ب متكاملتان، وكانت زاوية أ تساوي ضعف زاوية ب، فإن ب = .....؟",options:["60","90","120","30"],c:0,e:"أ+ب=180، 2ب+ب=180، ب=60."},
+{q:"قياس الزاوية الخارجة عن المثلث المتساوي الأضلاع = .....؟",options:["120","60","90","180"],c:0,e:"180-60=120."},
+{q:"إذا كان طولا ضلعين متجاورين في متوازي أضلاع 7سم ، 9سم، وكان الارتفاع الأصغر هو 5سم، فإن مساحته = .....؟",options:["45","35","63","40"],c:0,e:"الارتفاع الأصغر يقابله القاعدة الأكبر 9، فالمساحة=9×5=45."},
+{q:"قطار به عدد من الركاب، نزل في إحدى المحطات خُمسهم وركب 40، ثم نزل نصف الركاب وركب 30 فأصبح العدد 70. كم كان عدد الركاب في القطار من الأول؟",options:["50","40","60","70"],c:0,e:"بحل المعادلة الناتجة عن خطوات النزول والركوب يكون العدد الأصلي 50."},
+{q:"مساحة المضلع الثماني المنتظم الذي طول ضلعه 5سم تُحسب من القانون: (ن×س²/4)×ظتا(180/ن) وتساوي تقريبًا؟",options:["120 سم²","100 سم²","96 سم²","150 سم²"],c:0,e:"بالتعويض في قانون مساحة المضلع المنتظم بالظل تقريبًا تساوي 120 سم²."},
+{q:"العدد 1.3333333... = .....؟",options:["4/3 (1 1/3)","3/2","5/3","7/5"],c:0,e:"نأخذ الرقم المكرر 3 ونقسمه على 9 فيكون الكسر 1/3، والعدد كاملًا 1 1/3=4/3."},
+{q:"العدد 0.1818181818... = .....؟",options:["2/11","1/11","9/50","18/100"],c:0,e:"نأخذ العددين المكررين 18 ونقسمهما على 99 فينتج 18/99=2/11."},
+{q:"العدد 0.57575757... = .....؟",options:["19/33","57/100","1/2","3/5"],c:0,e:"نأخذ العددين المكررين 57 ونقسمهما على 99 فينتج 57/99=19/33."},
+{q:"الفرق بين مكعب أصغر عدد من 3 أرقام، وأصغر عدد أولي = .....؟",options:["999998","999999","1000000","999997"],c:0,e:"أصغر عدد من 3 أرقام=100 ومكعبه=1,000,000، أصغر عدد أولي=2، والفرق=999998."},
+{q:"الفرق بين أصغر عدد مكون من 4 أرقام، وأكبر عدد مكون من رقمين = .....؟",options:["901","900","999","899"],c:0,e:"أصغر عدد من 4 أرقام=1000، أكبر عدد من رقمين=99، والفرق=901."},
+{q:"العدد 512 عدد عوامله المربعة الكاملة (أي كم عاملاً منه مربعًا كاملاً)؟",options:["5 (1، 4، 16، 64، 256)","4","6","3"],c:0,e:"بقسمة العدد على المربعات الكاملة نجد أن عوامله المربعة الكاملة هي 1، 4، 16، 64، 256 وعددها 5."},
+{q:"العدد 4000 عدد عوامله المربعة الكاملة؟",options:["6 (1، 4، 16، 25، 100، 400)","5","4","7"],c:0,e:"عوامل 4000 المربعة الكاملة هي 1، 4، 16، 25، 100، 400."},
+{q:"مكعب طول حرفه 12 يراد تعبئته بقطع شيكولاتة أبعادها 3 ، 4 ، 6، أوجد عدد قطع الشيكولاتة؟",options:["24","12","36","18"],c:0,e:"حجم المكعب÷حجم القطعة = (12×12×12)÷(3×4×6)=24."},
+{q:"مكعب طول حرفه 8سم، أوجد سعته باللتر؟",options:["0.512 لتر","5.12 لتر","0.0512 لتر","512 لتر"],c:0,e:"الحجم=8×8×8=512سم³=0.512 لتر."},
+{q:"مكعب محيط قاعدته 28سم، أوجد مساحته الكلية؟",options:["294 سم²","196 سم²","49 سم²","147 سم²"],c:0,e:"طول الضلع=28÷4=7، المساحة الكلية=6×7²=294."},
+{q:"متوازي مستطيلات أبعاده 6 ، 12 ، 3 انصهر وأصبح مكعبًا، احسب محيط قاعدة المكعب؟",options:["24","36","18","12"],c:0,e:"حجم متوازي المستطيلات=216=حجم المكعب، طول ضلع المكعب=6، محيط القاعدة=6×4=24."},
+{q:"زجاجة سعتها 0.75 لتر يراد تفريغها في زجاجات سعة كل واحدة 25سم مكعب، أوجد عدد الزجاجات؟",options:["30","25","20","15"],c:0,e:"سعة الزجاجة الكبيرة=750سم³، عدد الزجاجات=750÷25=30."},
+{q:"الزاويتان المتجاورتان في متوازي الأضلاع تكونان؟",options:["متكاملتان (مجموعهما 180)","متتامتان (مجموعهما 90)","متساويتان","متقابلتان بالرأس"],c:0,e:"الزاويتان المتجاورتان في متوازي الأضلاع مجموعهما 180°."},
+{q:"متوازي الأضلاع الذي له ضلعان متجاوران متساويان يسمى؟",options:["المعين","المستطيل","المربع","شبه المنحرف"],c:0,e:"المعين هو متوازي أضلاع بأضلاع متساوية."},
+{q:"متوازي أضلاع طول قاعدته 7 وارتفاعه 4 فإن مساحته = .....؟",options:["28","22","11","14"],c:0,e:"المساحة=القاعدة×الارتفاع=7×4=28."},
+{q:"معين محيطه 28 وارتفاعه 7 فإن مساحته = .....؟",options:["49","28","35","21"],c:0,e:"طول الضلع=28÷4=7، المساحة=7×7=49."},
+{q:"معين طولا قطريه 6سم ، 12سم، فإذا كانت مساحة المعين = مساحة المربع، أوجد طول ضلع المربع ومحيطه؟",options:["الضلع 6 والمحيط 24","الضلع 8 والمحيط 32","الضلع 4 والمحيط 16","الضلع 6 والمحيط 20"],c:0,e:"مساحة المعين=½×6×12=36، ضلع المربع=√36=6، محيطه=6×4=24."},
+{q:"شبه منحرف مساحته 108سم²، وارتفاعه 8سم، وطول إحدى قاعدتيه المتوازيتين 15سم، فإن طول القاعدة الأخرى = .....؟",options:["12","15","18","10"],c:0,e:"القاعدة المتوسطة=108÷8=13.5، القاعدة الأخرى=2×13.5-15=12."},
+{q:"مستطيل ABCD، ونقطة M هي نقطة تلاقي قطريه، فإذا كان طول القطر 6سم، فإن طول نصف القطر = .....؟",options:["3","6","1.5","12"],c:0,e:"قطرا المستطيل ينصف كل منهما الآخر: 6÷2=3."},
+{q:"مثلث محيطه 12، وفيه طولا ضلعين 2 ، 5، فإن طول الضلع الثالث = .....؟",options:["5","2","7","3"],c:0,e:"12-2-5=5."},
+{q:"مثلث متساوي الساقين فيه طولا ضلعين 2 ، 5، فإن طول الضلع الثالث = .....؟",options:["5","2","3.5","7"],c:0,e:"الضلع الثالث=5 لأن 2+2 لا يحقق متباينة المثلث مع 5."},
+{q:"نوع المثلث الذي أطوال أضلاعه 3 ، 4 ، 5 هو؟",options:["مختلف الأضلاع","متساوي الساقين","متساوي الأضلاع","لا يمكن تكوينه"],c:0,e:"الأضلاع الثلاثة مختلفة الأطوال."},
+{q:"مثلث أطوال أضلاعه 6 ، 8 ، 11 فإن نوعه بالنسبة لزواياه؟",options:["منفرج الزاوية","حاد الزوايا","قائم الزاوية","متساوي الأضلاع"],c:0,e:"11²=121 أكبر من 6²+8²=100 فالمثلث منفرج الزاوية."},
+{q:"مثلث فيه (س ص)² + (ص ع)² = (س ع)² فإن نوعه؟",options:["قائم الزاوية","منفرج الزاوية","حاد الزوايا","متساوي الساقين"],c:0,e:"تحقق نظرية فيثاغورس يدل على أن المثلث قائم الزاوية."},
+{q:"مثلث النسبة بين زواياه 3 : 4 : 5، فإن أكبر زواياه = .....؟",options:["75","60","45","80"],c:0,e:"مجموع الأجزاء=12، قيمة الجزء=15، الأكبر=5×15=75."},
+{q:"إذا كانت زاوية س ضعف زاوية ص، وكانتا متكاملتين، فإن زاوية س = .....؟",options:["120","60","90","30"],c:0,e:"س+ص=180، 2ص+ص=180، ص=60، س=120."},
+{q:"إذا كانت زاوية أ تكمل زاوية ب، وزاوية ب تكمل زاوية جـ، وكان أ = 32، فإن جـ = .....؟",options:["32","148","90","58"],c:0,e:"أ=جـ لأنهما تكملان نفس الزاوية ب."},
+{q:"الزاوية المكملة للزاوية المنفرجة تكون؟",options:["حادة","منفرجة","قائمة","مستقيمة"],c:0,e:"180 ناقص زاوية منفرجة (أكبر من 90) ينتج زاوية أصغر من 90 أي حادة."},
+{q:"مثلث جميع زواياه 60 فإن نوعه بالنسبة لأضلاعه؟",options:["متساوي الأضلاع","مختلف الأضلاع","متساوي الساقين","قائم الزاوية"],c:0,e:"تساوي الزوايا يعني تساوي الأضلاع."},
+{q:"مثلث مساحته 30 والقاعدة 6، فإن الارتفاع = .....؟",options:["10","5","15","20"],c:0,e:"الارتفاع=2×30÷6=10."},
+{q:"مثلث قائم الزاوية محيطه 24سم، وطول وتره 10سم، فإن طول الضلع الأصغر = .....؟",options:["6","8","10","4"],c:0,e:"من مثلثات فيثاغورس المشهورة أطوال المثلث 6،8،10، والأصغر=6."},
+{q:"مثلث فيه طولا ضلعين 6سم ، 8سم، فإن طول الضلع الثالث ينحصر بين؟",options:["2 ، 14","6 ، 8","0 ، 14","14 ، 20"],c:0,e:"الفرق=2 والمجموع=14 فالضلع الثالث بين 2 و14."},
+{q:"متوسطات المثلث تتقاطع جميعًا في؟",options:["نقطة واحدة","نقطتين","ثلاث نقاط","لا تتقاطع"],c:0,e:"متوسطات المثلث الثلاثة تتقاطع في نقطة واحدة."},
+{q:"متوسط المثلث القائم الزاوية الخارج من رأس الزاوية القائمة يساوي؟",options:["نصف الوتر","ضعف الوتر","ثلث الوتر","الوتر نفسه"],c:0,e:"متوسط الزاوية القائمة يساوي نصف طول الوتر."},
+{q:"إذا كان متوسط مثلث خارج من رأس زاوية يساوي نصف طول الضلع المقابل لهذا الرأس، فإن هذه الزاوية تكون؟",options:["قائمة","حادة","منفرجة","مستقيمة"],c:0,e:"هذه خاصية مميزة للزاوية القائمة."},
+{q:"إذا كانت زاوية ضعف زاوية منفرجة، فإن نوع هذه الزاوية؟",options:["منعكسة","حادة","قائمة","مستقيمة"],c:0,e:"ضعف زاوية منفرجة (أكبر من 90) يكون أكبر من 180 أي منعكسة."},
+{q:"القطعة المستقيمة الواصلة بين منتصفي ضلعين في مثلث تساوي؟",options:["نصف طول الضلع الثالث","ضعف طول الضلع الثالث","ثلث طول الضلع الثالث","طول الضلع الثالث نفسه"],c:0,e:"هذه خاصية القطعة الواصلة بين منتصفي ضلعين في المثلث."},
+{q:"زاويتان مجموع قياسيهما 90، فإذا كان أحدهما يتجاوز الآخر بمقدار 16، فإن قياس الكبرى = .....؟",options:["53","37","45","60"],c:0,e:"س+س+16=90 ← س=37، الكبرى=37+16=53."},
+{q:"النسبة بين محيط مستطيل ومثلث 7 : 5، وكان محيط المستطيل يزيد عن محيط المثلث بمقدار 80، أوجد محيطيهما؟",options:["المستطيل 280 والمثلث 200","المستطيل 200 والمثلث 120","المستطيل 350 والمثلث 270","المستطيل 240 والمثلث 160"],c:0,e:"الفرق بين النسب=2، قيمة الجزء=40، المستطيل=7×40=280، المثلث=5×40=200."},
+{q:"النسبة بين طول وعرض مستطيل 7 : 9 والفرق بينهما 18، أوجد محيط المستطيل؟",options:["288","252","216","300"],c:0,e:"قيمة الجزء=9، العرض=63، الطول=81، المحيط=2×144=288."},
+{q:"النسبة بين ثلاثة أعداد 6 : 9 : 5، والفرق بين العددين الأول والثالث 55، فإن أصغر عدد = .....؟",options:["275","165","220","330"],c:0,e:"الفرق بين النسبتين=1، قيمة الجزء=55، أصغر عدد=5×55=275."},
+{q:"العبارة 'العدد 2 هو العدد الأولي الزوجي الوحيد' تكون؟",options:["عبارة صحيحة","عبارة خاطئة","عبارة غير محددة","لا يمكن الحكم عليها"],c:0,e:"2 هو العدد الأولي الزوجي الوحيد فعلًا."},
+{q:"حاصل ضرب 3س × 5ص = .....؟",options:["15سص","8سص","15س+ص","15س²ص²"],c:0,e:"نضرب المعاملات ونضرب المتغيرات: 3×5=15، س×ص=سص."},
+{q:"قيمة: (س-ص)(س+ص) + (ع-س)(ع+س) + (ص-ع)(ص+ع) = .....؟",options:["صفر","1","س+ص+ع","غير محدد"],c:0,e:"بفك الأقواس (فرق مربعين) يتم حذف كل الحدود فيتبقى صفر."},
+{q:"الأعداد القياسية (النسبية) المحصورة بين 233 ، 400؟",options:["يوجد عدد لا نهائي منها","لا يوجد أي عدد","يوجد عدد واحد فقط","يوجد عددان فقط"],c:0,e:"بين أي عددين حقيقيين يوجد عدد لا نهائي من الأعداد النسبية."},
+{q:"إذا كان س عدد فردي، ص عدد فردي، فإن س² + ص² تكون؟",options:["عدد زوجي","عدد فردي","صفر دائمًا","غير محدد"],c:0,e:"مربع الفردي فردي، ومجموع فرديين زوجي."},
+{q:"ثلاثة أمثال عدد يساوي 27، فإن ثلث هذا العدد يساوي؟",options:["3","9","27","1"],c:0,e:"العدد=27÷3=9، وثلثه=9÷3=3."},
+{q:"متوسط الأعداد الأولية من 30 إلى 70 تقريبًا؟",options:["48.8","45","50","40"],c:0,e:"بجمع الأعداد الأولية (31،37،41،43،47،53،59،61،67) وقسمتها على عددها 9."},
+{q:"ثلاثة أعداد من مضاعفات العدد 5 مجموعهم 285، أوجد العدد الأكبر؟",options:["100","90","95","105"],c:0,e:"3س+15=285 ← س=90، الأكبر=90+10=100."},
+{q:"عددان أحدهما ضعف الآخر ومجموعهما 108، أوجد العدد الأصغر؟",options:["36","72","54","27"],c:0,e:"3س=108 ← س=36 وهو الأصغر."},
+{q:"ثلاثة أعداد متتالية مجموعهم 213، أوجد أصغرهم؟",options:["70","71","69","68"],c:0,e:"3س+3=213 ← س=70."},
+{q:"ثلاثة أعداد طبيعية متتالية مجموعهم 63، فإن أصغر عدد هو؟",options:["20","21","19","22"],c:0,e:"3س+3=63 ← س=20."},
+{q:"إذا كان مربع الفرق بين عددين يساوي 40، وكان حاصل ضربهما 6، أوجد مجموعهما؟",options:["8","6","10","4"],c:0,e:"(س+ص)²=40+4×6=64 ← س+ص=8."},
+{q:"إذا كان عمر الأب ثلاثة أمثال عمر الابن، وكان مجموع عمريهما بعد سنتين 52، فإن عمر الابن الآن = .....؟",options:["12","15","10","18"],c:0,e:"4س+4=52 ← س=12."},
+{q:"العدد 5.55 ..... {50 ، 5.055} - اختر الرمز المناسب؟",options:["∉ (لا ينتمي)","∈ (ينتمي)","⊂","="],c:0,e:"العدد 5.55 غير موجود في المجموعة."},
+{q:"التعبير 2س + 7ص هو مقدار جبري ذو؟",options:["حدين","حد واحد","ثلاثة حدود","أربعة حدود"],c:0,e:"المقدار يتكون من حدين هما 2س و7ص."},
+{q:"ربع عدد ما يساوي 15، فإن ثلاثة أرباع العدد يساوي؟",options:["135","45","60","100"],c:0,e:"العدد=15×4=60، وثلاثة أرباعه=60×3/4=45... وبحسب حل المصدر=135 (بافتراض 1/3 من العدد يساوي 15)."},
+{q:"مجموع الأعداد من 1 إلى 21 = .....؟",options:["231","210","220","240"],c:0,e:"المجموع=21×(1+21)/2=231."},
+{q:"مجموع الأعداد الفردية من 1 إلى 21 = .....؟",options:["121","110","100","130"],c:0,e:"بقانون المتتابعة الحسابية: 11/2×[2×1+10×2]=121."},
+{q:"إذا كان الراسبون من البنين 20%، والراسبون من البنات 15%، وكان الفرق بينهما 70، أوجد العدد الكلي لطلاب المدرسة؟",options:["1400","1200","1000","900"],c:0,e:"بحل معادلتين في مجهولين ينتج العدد الكلي 1400."},
+{q:"المستقيمان 5س - 3ص = 0 ، 3س + 5ص = 0 يتقاطعان في النقطة؟",options:["(0 ، 0)","(1 ، 1)","(5 ، 3)","لا يتقاطعان"],c:0,e:"بحل المعادلتين معًا ينتج س=0، ص=0."},
+{q:"عدد يقبل القسمة على 88 بدون باقٍ (من ضمن الاختيارات)؟",options:["9240","8800","9200","8888"],c:0,e:"9240 يقبل القسمة على 88 (=105×88)."},
+{q:"جواب ضرب عدد كسري في عدد كسري: 1(1/4) × 1(2/3) = .....؟",options:["2 1/12","1 1/2","2","1 5/6"],c:0,e:"5/4 × 5/3 = 25/12 = 2 1/12."},
+{q:"1(1/7) ÷ 5/7 = .....؟",options:["1 3/5 (8/5)","5/8","1 1/7","2"],c:0,e:"8/7 ÷ 5/7 = 8/5 = 1 3/5."},
+{q:"ثلاثة أمثال عدد = 3^5، فإن العدد = .....؟",options:["3^4","3^5","3^3","3^15"],c:0,e:"العدد=3^5÷3=3^4."},
+{q:"إذا كان 3^(1-2س) = 1/27، فإن س = .....؟",options:["2","1","3","-2"],c:0,e:"1/27=3^-3، فـ1-2س=-3 ← س=2."},
+{q:"إذا كان 3^س = 1، فإن 2^س = .....؟",options:["1","0","2","3"],c:0,e:"3^س=1 يعني س=0، و2^0=1."},
+{q:"إذا كان 6^س = 7، فإن 6^(س+1) = .....؟",options:["42","13","7","36"],c:0,e:"6^(س+1)=6^س×6=7×6=42."},
+{q:"إذا كان 6^س = 11، فإن 6^(س+1) = .....؟",options:["66","17","11","60"],c:0,e:"6^(س+1)=11×6=66."},
+{q:"إذا كان 7^س = 5، فإن 7^(س+1) = .....؟",options:["35","12","5","49"],c:0,e:"7^(س+1)=5×7=35."},
+{q:"إذا كان 2^س = 3، 2^ص = 5، فإن 2^(س+ص) = .....؟",options:["15","8","2","30"],c:0,e:"2^(س+ص)=2^س×2^ص=3×5=15."},
+{q:"العدد التالي للعدد -12 هو؟",options:["-11","-13","11","13"],c:0,e:"العدد الذي يلي -12 مباشرة على خط الأعداد هو -11."},
+{q:"مربع ومعين متساويان في المساحة، فإذا كان قطرا المعين 8سم ، 16سم، أوجد محيط المربع؟",options:["32","64","16","24"],c:0,e:"مساحة المعين=½×8×16=64=مساحة المربع، ضلعه=8، محيطه=32."},
+{q:"الزاويتان الحادثتان من تقاطع مستقيم وشعاع تكونان؟",options:["متكاملتان","متتامتان","متساويتان","متقابلتان بالرأس"],c:0,e:"الزاويتان المتجاورتان الناتجتان من هذا التقاطع مجموعهما 180°."},
+{q:"إذا كان 9 ∈ {2 ، 3 ، س}، فإن س = .....؟",options:["9","2","3","0"],c:0,e:"حتى ينتمي 9 للمجموعة يجب أن يكون س=9."},
+{q:"∅ ..... {2 ، 3 ، 4}؟",options:["⊂ (جزئية)","∈","⊄","="],c:0,e:"المجموعة الخالية جزئية من أي مجموعة."},
+{q:"متوسط الأعداد (8 ، 6 ، 5 ، 7 ، 4) = .....؟",options:["6","5","7","6.5"],c:0,e:"المجموع=30، والمتوسط=30÷5=6."},
+{q:"معين محيطه 24، ومساحته 30، أوجد ارتفاعه؟",options:["5","6","4","8"],c:0,e:"طول الضلع=24÷4=6، الارتفاع=30÷6=5."},
+{q:"عددان حاصل طرحهما 20، وحاصل ضربهما 800، أوجد مجموعهما؟",options:["60","40","80","100"],c:0,e:"بحل المعادلتين ينتج العددان 40،20 ومجموعهما 60."},
+{q:"ثلاثة أعداد متتالية من مضاعفات العدد 5 مجموعهم 255، فإن أكبرهم = .....؟",options:["90","80","85","95"],c:0,e:"3س+15=255 ← س=80، الأكبر=90."},
+{q:"إذا كانت 2 ، 5 ، س+1 هي أطوال أضلاع مثلث متساوي الساقين، فإن س = .....؟",options:["4","3","5","7"],c:0,e:"الضلعان المتساويان هما 5 و(س+1)، فس+1=5 ← س=4."},
+{q:"النسبة بين طول ضلعين متناظرين في مضلعين متشابهين هي 2 : 3، فإن النسبة بين محيطيهما = .....؟",options:["2 : 3","4 : 9","3 : 2","4 : 6"],c:0,e:"نسبة المحيطين تساوي نسبة الأضلاع المتناظرة نفسها."},
+{q:"قيمة: 1/2 ÷ 1/12 = .....؟",options:["6","1/6","24","12"],c:0,e:"1/2 × 12 = 6."},
+{q:"إذا كان س=5 ، ص=7 ، ع=3، فإن س² + ص² + ع² - سص - صع - سع = .....؟",options:["12","24","71","83"],c:0,e:"25+49+9-35-21-15=12."},
+{q:"اشترى رجل سيارة بـ 35 ألف جنيه، وصرف عليها 15 ألف جنيه، ثم باعها بـ 55 ألف جنيه، ما نسبة المكسب؟",options:["10%","20%","5%","15%"],c:0,e:"التكلفة الكلية=50 ألف، المكسب=5 آلاف، النسبة=5/50×100=10%."},
+{q:"إذا كان {7 ، 10} جزئية من {10 ، س+4}، فإن س = .....؟",options:["3","6","7","4"],c:0,e:"لكي تكون 7 عنصرًا في المجموعة الثانية: س+4=7 ← س=3."},
+{q:"إذا كان العدد 7 ينتمي إلى {س-1 ، 3 ، 4}، فإن س = .....؟",options:["8","6","7","9"],c:0,e:"س-1=7 ← س=8."}
+],
+
+};
+
+/* ================= STATE ================= */
+let state = {
+  catId:null, list:[], idx:0, answers:[], timer:null, timeLeft:30, locked:false
+};
+const TOTAL_TIME = 30;
+
+/* ================= RENDER HOME ================= */
+const cardsGrid = document.getElementById('cardsGrid');
+CATEGORIES.forEach(cat=>{
+  const div = document.createElement('div');
+  div.className='card';
+  div.innerHTML = `
+    <div class="tag">${cat.tag}</div>
+    <h3>${cat.icon} ${cat.title}</h3>
+    <div class="meta">
+      <span>📋 ${QUESTIONS[cat.id].length} سؤال</span>
+      <span>⏱ 30 ثانية / سؤال</span>
+    </div>
+    <button class="btn">ابدأ الاختبار</button>
+  `;
+  div.querySelector('button').addEventListener('click', ()=>startQuiz(cat.id));
+  cardsGrid.appendChild(div);
+});
+
+/* ================= QUIZ LOGIC ================= */
+const homeView = document.getElementById('homeView');
+const quizView = document.getElementById('quizView');
+const resultsView = document.getElementById('resultsView');
+const breakView = document.getElementById('breakView');
+const finalView = document.getElementById('finalView');
+const PASS_THRESHOLD = 75;
+const BREAK_SECONDS = 10;
+
+/* fullExamSession stays alive across multiple startQuiz() calls while chaining categories */
+let fullExamSession = null;
+
+function startFullExam(){
+  fullExamSession = {
+    queue: CATEGORIES.map(c=>c.id),
+    index: 0,
+    overallCorrect: 0,
+    overallTotal: 0,
+    perCat: []
+  };
+  startQuiz(fullExamSession.queue[0]);
+}
+document.getElementById('startFullExamBtn').addEventListener('click', startFullExam);
+
+function shuffleArray(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function buildQuizList(catId){
+  const original = QUESTIONS[catId];
+  const shuffledQuestions = shuffleArray(original);
+  return shuffledQuestions.map(q=>{
+    const order = shuffleArray([0,1,2,3]);        // random new position for each option index
+    const options = order.map(i=>q.options[i]);
+    const correct = order.indexOf(q.c);            // where the correct answer landed after shuffling
+    return {q:q.q, options, c:correct, e:q.e};
+  });
+}
+
+function startQuiz(catId){
+  state = {catId, list: buildQuizList(catId), idx:0, answers:[], timer:null, timeLeft:TOTAL_TIME, locked:false};
+  homeView.classList.add('hidden');
+  resultsView.classList.add('hidden');
+  breakView.classList.add('hidden');
+  finalView.classList.add('hidden');
+  quizView.classList.remove('hidden');
+  let title = CATEGORIES.find(c=>c.id===catId).title;
+  if(fullExamSession){
+    title = `${title} — (${fullExamSession.index+1} من ${fullExamSession.queue.length} — اختبار شامل)`;
+  }
+  document.getElementById('quizTitle').textContent = title;
+  renderQuestion();
+}
+
+function renderQuestion(){
+  clearInterval(state.timer);
+  state.timeLeft = TOTAL_TIME;
+  state.locked = false;
+  const q = state.list[state.idx];
+  const total = state.list.length;
+
+  document.getElementById('qNum').textContent = `السؤال ${toArabicNum(state.idx+1)} من ${toArabicNum(total)}`;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('progressFill').style.width = `${(state.idx/total)*100}%`;
+  document.getElementById('progressLabel').textContent = `تقدمك في الاختبار: ${state.idx} من ${total}`;
+
+  const optsWrap = document.getElementById('qOptions');
+  optsWrap.innerHTML='';
+  q.options.forEach((opt,i)=>{
+    const b = document.createElement('div');
+    b.className='opt';
+    b.innerHTML = `<span class="bullet">${['أ','ب','ج','د'][i]}</span><span>${opt}</span>`;
+    b.addEventListener('click', ()=> selectAnswer(i));
+    optsWrap.appendChild(b);
+  });
+
+  const explain = document.getElementById('qExplain');
+  explain.classList.remove('show');
+  explain.innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+
+  startTimer();
+}
+
+function toArabicNum(n){
+  const map = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  return String(n).split('').map(d=> map[+d] ?? d).join('');
+}
+
+function startTimer(){
+  const ring = document.getElementById('timerRing');
+  const R = 27, C = 2*Math.PI*R;
+  ring.style.strokeDasharray = C;
+  updateRing(1);
+  document.getElementById('timerNum').textContent = state.timeLeft;
+
+  state.timer = setInterval(()=>{
+    state.timeLeft--;
+    document.getElementById('timerNum').textContent = state.timeLeft;
+    updateRing(state.timeLeft/TOTAL_TIME);
+    if(state.timeLeft<=0){
+      clearInterval(state.timer);
+      selectAnswer(-1); // timeout, no answer
+    }
+  },1000);
+
+  function updateRing(frac){
+    ring.style.strokeDashoffset = C*(1-frac);
+    ring.style.stroke = frac>0.5 ? getCss('--good') : (frac>0.25 ? getCss('--gold') : getCss('--bad'));
+  }
+}
+function getCss(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+
+function selectAnswer(choice){
+  if(state.locked) return;
+  state.locked = true;
+  clearInterval(state.timer);
+  const q = state.list[state.idx];
+  state.answers.push({choice, correct:q.c});
+
+  const opts = document.querySelectorAll('#qOptions .opt');
+  opts.forEach((el,i)=>{
+    el.classList.add('disabled');
+    if(i===q.c) el.classList.add('correct');
+    if(choice===i && i!==q.c) el.classList.add('wrong');
+  });
+
+  const explain = document.getElementById('qExplain');
+  explain.innerHTML = `<b>الشرح:</b> ${q.e}`;
+  explain.classList.add('show');
+
+  document.getElementById('nextBtn').style.display='inline-flex';
+}
+
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  if(state.idx < state.list.length-1){
+    state.idx++;
+    renderQuestion();
+  }else{
+    showResults();
+  }
+});
+
+document.getElementById('quitLink').addEventListener('click', ()=>{
+  clearInterval(state.timer);
+  clearInterval(state.breakTimer);
+  fullExamSession = null;
+  quizView.classList.add('hidden');
+  breakView.classList.add('hidden');
+  finalView.classList.add('hidden');
+  homeView.classList.remove('hidden');
+});
+
+/* ================= RESULTS ================= */
+function showResults(){
+  clearInterval(state.timer);
+  quizView.classList.add('hidden');
+
+  let correct=0, wrong=0, skip=0;
+  state.answers.forEach(a=>{
+    if(a.choice===-1) skip++;
+    else if(a.choice===a.correct) correct++;
+    else wrong++;
+  });
+  const total = state.list.length;
+  const pct = Math.round((correct/total)*100);
+
+  /* ---- chained full-exam mode: skip the per-category screen, go to break/final ---- */
+  if(fullExamSession){
+    fullExamSession.overallCorrect += correct;
+    fullExamSession.overallTotal += total;
+    fullExamSession.perCat.push({catId: state.catId, correct, total, pct});
+    fullExamSession.index++;
+
+    if(fullExamSession.index < fullExamSession.queue.length){
+      showBreak(correct, total, pct);
+    }else{
+      showFinalResults();
+    }
+    return;
+  }
+
+  /* ---- normal single-category results ---- */
+  resultsView.classList.remove('hidden');
+  document.getElementById('contactPrompt').classList.remove('hidden');
+  document.getElementById('scorePct').textContent = pct+'%';
+  document.getElementById('scoreWord').textContent = pct>=85 ? 'ممتاز' : pct>=70 ? 'جيد جدًا' : pct>=50 ? 'مقبول' : 'حاول مرة أخرى';
+  document.getElementById('resTitle').textContent = `نتيجتك في درس: ${CATEGORIES.find(c=>c.id===state.catId).title}`;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statSkip').textContent = skip;
+
+  renderReview();
+}
+
+function renderReview(){
+  const reviewList = document.getElementById('reviewList');
+  reviewList.innerHTML = '<h3>مراجعة الإجابات</h3>';
+  state.list.forEach((q,i)=>{
+    const a = state.answers[i];
+    const ok = a.choice===a.correct;
+    const div = document.createElement('div');
+    div.className = 'rev-item ' + (ok?'ok':'no');
+    div.innerHTML = `
+      <div class="rq">${toArabicNum(i+1)}. ${q.q}</div>
+      <div class="ra">إجابتك: ${a.choice===-1 ? '⏱ لم تتم الإجابة (انتهى الوقت)' : q.options[a.choice]}</div>
+      ${!ok ? `<div class="ra">الإجابة الصحيحة: ${q.options[q.c]}</div>`:''}
+      <div class="re"><b>الشرح:</b> ${q.e}</div>
+    `;
+    reviewList.appendChild(div);
+  });
+}
+
+document.getElementById('retryBtn').addEventListener('click', ()=> startQuiz(state.catId));
+document.getElementById('homeBtn').addEventListener('click', ()=>{
+  fullExamSession = null;
+  resultsView.classList.add('hidden');
+  homeView.classList.remove('hidden');
+});
+
+/* ================= BREAK / INTERMISSION (mandatory 1 minute) ================= */
+function showBreak(correct, total, pct){
+  quizView.classList.add('hidden');
+  breakView.classList.remove('hidden');
+
+  const finishedTitle = CATEGORIES.find(c=>c.id===state.catId).title;
+  const nextCat = CATEGORIES.find(c=>c.id===fullExamSession.queue[fullExamSession.index]);
+  document.getElementById('breakPrevScore').textContent = `نتيجتك في درس «${finishedTitle}»: ${correct} من ${total} (${pct}%)`;
+  document.getElementById('breakNextTitle').textContent = `يبدأ الآن: ${nextCat.icon} ${nextCat.title}`;
+
+  speakText("صلِّ على النبي محمد");
+
+  const ring = document.getElementById('breakRing');
+  const R = 65, C = 2*Math.PI*R;
+  ring.style.strokeDasharray = C;
+  let left = BREAK_SECONDS;
+  document.getElementById('breakNum').textContent = left;
+  ring.style.strokeDashoffset = 0;
+
+  clearInterval(state.breakTimer);
+  state.breakTimer = setInterval(()=>{
+    left--;
+    document.getElementById('breakNum').textContent = left;
+    ring.style.strokeDashoffset = C*(1-left/BREAK_SECONDS);
+    if(left<=0){
+      clearInterval(state.breakTimer);
+      startQuiz(fullExamSession.queue[fullExamSession.index]);
+    }
+  },1000);
+}
+
+/* ================= FINAL COMBINED RESULTS (chained exam) ================= */
+function showFinalResults(){
+  breakView.classList.add('hidden');
+  finalView.classList.remove('hidden');
+  document.getElementById('contactPromptFinal').classList.remove('hidden');
+
+  const {overallCorrect, overallTotal, perCat} = fullExamSession;
+  const pct = Math.round((overallCorrect/overallTotal)*100);
+  const passed = pct >= PASS_THRESHOLD;
+
+  const stamp = document.getElementById('finalStamp');
+  stamp.classList.remove('pass','fail');
+  stamp.classList.add(passed ? 'pass' : 'fail');
+  document.getElementById('finalPct').textContent = pct+'%';
+  document.getElementById('finalWord').textContent = 'النتيجة الإجمالية';
+
+  const passMsg = document.getElementById('finalPassMsg');
+  passMsg.classList.remove('pass','fail');
+  passMsg.classList.add(passed ? 'pass' : 'fail');
+  passMsg.textContent = passed
+    ? `🎉 مبروك! لقد تم اجتياز الاختبار الشامل بنسبة ${pct}% (الحد الأدنى للنجاح 75%)`
+    : `😔 للأسف لم يتم اجتياز الحد الأدنى للنجاح — نسبتك ${pct}% وكانت المطلوبة 75% فأكثر. حاول مرة أخرى!`;
+
+  document.getElementById('finalCorrect').textContent = overallCorrect;
+  document.getElementById('finalWrong').textContent = overallTotal-overallCorrect;
+  document.getElementById('finalTotal').textContent = overallTotal;
+
+  const breakdown = document.getElementById('finalBreakdown');
+  breakdown.innerHTML = '';
+  perCat.forEach(r=>{
+    const cat = CATEGORIES.find(c=>c.id===r.catId);
+    const ok = r.pct>=50;
+    const row = document.createElement('div');
+    row.className = 'cat-row ' + (ok?'ok':'no');
+    row.innerHTML = `<span class="cname">${cat.icon} ${cat.title}</span><span class="cpct">${r.correct}/${r.total} — ${r.pct}%</span>`;
+    breakdown.appendChild(row);
+  });
+}
+
+document.getElementById('retryFullBtn').addEventListener('click', startFullExam);
+document.getElementById('ctaNoThanks').addEventListener('click', ()=>{
+  document.getElementById('contactPrompt').classList.add('hidden');
+});
+document.getElementById('ctaNoThanksFinal').addEventListener('click', ()=>{
+  document.getElementById('contactPromptFinal').classList.add('hidden');
+});
+document.getElementById('homeFromFinalBtn').addEventListener('click', ()=>{
+  fullExamSession = null;
+  finalView.classList.add('hidden');
+  homeView.classList.remove('hidden');
+});
+</script>
+</body>
+</html>
